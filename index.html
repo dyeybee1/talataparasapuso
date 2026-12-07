@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verse for Your Heart</title>
+<style>
+:root{--bg:#f7f1e8;--card:#fffdf8;--ink:#3a3128;--mute:#8b7b6a;--acc:#a8763e;--acc2:#ecdcc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--card:#28221c;--ink:#f1e7d8;--mute:#b5a58f;--acc:#d9a566;--acc2:#3b3126}}
+:root[data-theme="dark"]{--bg:#1c1814;--card:#28221c;--ink:#f1e7d8;--mute:#b5a58f;--acc:#d9a566;--acc2:#3b3126}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+main{max-width:540px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:26px;margin:0}
+.lang{display:flex;border:1px solid var(--acc);border-radius:20px;overflow:hidden}
+.lang button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);padding:7px 14px;cursor:pointer}
+.lang button.on{background:var(--acc);color:#fff}
+.sub{color:var(--mute);font-style:italic;margin:6px 0 16px}
+#moods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#moods button{font:inherit;font-size:15px;border:1px solid var(--acc2);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:22px;cursor:pointer}
+#moods button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border-radius:20px;padding:28px 22px;box-shadow:0 2px 16px rgba(0,0,0,.08);text-align:center;border-top:4px solid var(--acc)}
+#txt{font-size:21px;line-height:1.6;min-height:130px;display:flex;align-items:center;justify-content:center;margin:0}
+#ref{margin:14px 0 2px;color:var(--acc);font-weight:bold;letter-spacing:.5px}
+#ver{color:var(--mute);font-size:13px;margin:0}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btn{font:inherit;font-size:16px;background:var(--acc);color:#fff;border:0;border-radius:24px;padding:11px 22px;cursor:pointer}
+.btn.ghost{background:var(--acc2);color:var(--ink)}
+#msg{height:18px;font-size:13px;color:var(--mute);margin:8px 0 0}
+.fade{animation:f .6s}
+.ex{margin-top:18px;padding:14px 16px;background:var(--acc2);border-radius:14px;text-align:left}
+.ex b{color:var(--acc);font-size:14px;letter-spacing:.5px}
+.ex p{margin:6px 0 0;line-height:1.55;font-size:16px}
+.ex.pr{margin-top:12px;background:none;border:1px dashed var(--acc)}
+.ex.pr p{font-style:italic}
+#favs{margin-top:26px}
+#foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--acc2);color:var(--mute);font-size:12.5px;line-height:1.5}
+#foot p{margin:0 0 8px}
+#favs h2{font-size:15px;letter-spacing:.5px;color:var(--acc);margin:0 0 10px}
+.fv{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.06);cursor:pointer}
+.fv p{margin:0 0 6px;line-height:1.5}
+.fv b{color:var(--acc);font-size:14px}
+.fv button{float:right;font:inherit;font-size:13px;border:0;background:none;color:var(--mute);cursor:pointer}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <h1 id="title">Verse for Your Heart</h1>
+  <div class="lang"><button id="tl" class="on">Tagalog</button><button id="en">English</button></div>
+</div>
+<p class="sub" id="sub"></p>
+<div id="moods"></div>
+<div class="card">
+  <p id="txt"></p>
+  <p id="ref"></p>
+  <p id="ver"></p>
+  <div class="ex"><b id="exh"></b><p id="ext"></p></div>
+  <div class="ex pr"><b id="prh"></b><p id="prt"></p></div>
+  <div class="row">
+    <button class="btn" id="next"></button>
+    <button class="btn ghost" id="copy"></button>
+    <button class="btn ghost" id="fav"></button>
+  </div>
+  <p id="msg"></p>
+</div>
+<div id="favs"></div>
+<footer id="foot"></footer>
+</main>
+<script>
+var moods=[
+ {id:"heart",tl:"Wasak ang puso",en:"Heartbroken"},
+ {id:"anx",tl:"Balisa",en:"Anxious"},
+ {id:"tired",tl:"Pagod",en:"Weary"},
+ {id:"hope",tl:"Umaasa",en:"Hopeful"},
+ {id:"brave",tl:"Kailangan ng lakas",en:"Need courage"},
+ {id:"glad",tl:"Masaya",en:"Joyful"},
+ {id:"angry",tl:"Galit",en:"Angry"},
+ {id:"lonely",tl:"Nag-iisa",en:"Lonely"},
+ {id:"forgive",tl:"Nagpapatawad",en:"Forgiving"}
+];
+var V={
+angry:[
+ {r:["Ephesians 4:26","Efeso 4:26"],en:"Be ye angry, and sin not: let not the sun go down upon your wrath.",tl:"Magsipagalit kayo, at huwag kayong magsipagkasala; huwag lumubog ang araw sa inyong galit."},
+ {r:["Proverbs 15:1","Kawikaan 15:1"],en:"A soft answer turneth away wrath: but grievous words stir up anger.",tl:"Ang malumanay na sagot ay pumapawi ng poot: nguni’t ang mabigat na salita ay humihila ng galit."},
+ {r:["James 1:19","Santiago 1:19"],en:"Let every man be swift to hear, slow to speak, slow to wrath.",tl:"Ang bawa’t tao ay maging magaling making, makupad magsalita, makupad magalit."},
+ {r:["Psalm 37:8","Awit 37:8"],en:"Cease from anger, and forsake wrath: fret not thyself in any wise to do evil.",tl:"Tumigil ka sa galit, at iwan mo ang poot: huwag kang mabalisa, ito’y naguugat lamang ng kasamaan."}
+],
+lonely:[
+ {r:["Hebrews 13:5","Hebreo 13:5"],en:"I will never leave thee, nor forsake thee.",tl:"Hindi kita iiwan, ni pababayaan man kita."},
+ {r:["Psalm 139:7-8","Awit 139:7-8"],en:"Whither shall I go from thy spirit? or whither shall I flee from thy presence? If I ascend up into heaven, thou art there.",tl:"Saan ako paroroon sa iyong Espiritu? o saan ako tatakas sa harap mo? Kung ako’y sumampa sa langit, ay nandoon ka."},
+ {r:["Matthew 28:20","Mateo 28:20"],en:"Lo, I am with you alway, even unto the end of the world.",tl:"Narito, ako’y sumasainyong palagi, hanggang sa katapusan ng sanglibutan."},
+ {r:["John 14:18","Juan 14:18"],en:"I will not leave you comfortless: I will come to you.",tl:"Hindi ko kayo iiwang mga ulila: ako’y paririto sa inyo."}
+],
+forgive:[
+ {r:["Colossians 3:13","Colosas 3:13"],en:"Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye.",tl:"Mangagpaumanhinan kayo, at mangagpatawaran kayo, kung ang sinoman ay may sumbong laban sa sinoman: gaya ng pagpapatawad sa inyo ng Panginoon, ay gayon din naman ang gawin ninyo."},
+ {r:["Matthew 6:14","Mateo 6:14"],en:"For if ye forgive men their trespasses, your heavenly Father will also forgive you.",tl:"Sapagka’t kung ipatawad ninyo sa mga tao ang kanilang mga pagsalansang, ay ipatatawad din naman sa inyo ng inyong Amang nasa langit."},
+ {r:["Luke 6:37","Lucas 6:37"],en:"Judge not, and ye shall not be judged: condemn not, and ye shall not be condemned: forgive, and ye shall be forgiven.",tl:"At huwag kayong magsihatol, at hindi kayo hahatulan: at huwag kayong magsipagpahamak, at hindi kayo ipapahamak: mangagpatawad kayo, at kayo’y patatawarin."},
+ {r:["Psalm 103:12","Awit 103:12"],en:"As far as the east is from the west, so far hath he removed our transgressions from us.",tl:"Kung gaano kalayo ang silanganan sa kalunuran, ay gayon inilayo niya sa atin ang ating mga pagsalansang."}
+],
+heart:[
+ {r:["Psalm 126:5","Awit 126:5"],en:"They that sow in tears shall reap in joy.",tl:"Silang nagsisipaghasik na may pagluha ay magsisiani na may kagalakan."},
+ {r:["Matthew 5:4","Mateo 5:4"],en:"Blessed are they that mourn: for they shall be comforted.",tl:"Mapapalad ang nangagdadalamhati: sapagka’t sila’y aaliwin."},
+ {r:["Psalm 34:18","Awit 34:18"],en:"The LORD is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.",tl:"Ang Panginoon ay malapit sa mga may bagbag na puso, at inililigtas niya ang mga may pagsisising diwa."},
+ {r:["Psalm 147:3","Awit 147:3"],en:"He healeth the broken in heart, and bindeth up their wounds.",tl:"Kaniyang pinagagaling ang mga bagbag ang puso, at tinatalian ang kanilang mga sugat."},
+ {r:["Psalm 30:5","Awit 30:5"],en:"For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.",tl:"Sapagka’t ang kaniyang galit ay sumandali lamang; ang kaniyang lingap ay habang buhay: Ang pagtangis ay maaaring tumagal na magdamag, nguni’t ang kagalakan ay dumarating sa kinaumagahan."},
+ {r:["Revelation 21:4","Pahayag 21:4"],en:"And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.",tl:"At papahirin niya ang bawa’t luha sa kanilang mga mata; at hindi na magkakaroon pa ng kamatayan; ni magkakaroon pa man ng pagdadalamhati, ni ng pagtangis, ni ng hirap man: ang mga dating bagay ay naparam na."},
+ {r:["Psalm 51:10","Awit 51:10"],en:"Create in me a clean heart, O God; and renew a right spirit within me.",tl:"Likhaan mo ako ng malinis na puso, Oh Dios; at magbago ka sa loob ko ng isang matuwid na espiritu."}
+],
+anx:[
+ {r:["Philippians 4:6","Filipos 4:6"],en:"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",tl:"Huwag kayong mangabalisa sa anomang bagay; kundi sa lahat ng mga bagay ay ipaalam ninyo sa Dios ang inyong mga kahilingan sa pamamagitan ng panalangin at daing na may pagpapasalamat."},
+ {r:["Matthew 6:34","Mateo 6:34"],en:"Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.",tl:"Huwag nga kayong mangabalisa tungkol sa kinabukasan: sapagka’t ang kinabukasan ay may kabalisahan sa sarili. Sapat na sa araw ang kaniyang sariling kasamaan."},
+ {r:["1 Peter 5:7","1 Pedro 5:7"],en:"Casting all your care upon him; for he careth for you.",tl:"Na inyong ipagkatiwala sa kaniya ang lahat ng inyong kabalisahan, sapagka’t siya’y nagmamalasakit sa inyo."},
+ {r:["John 14:27","Juan 14:27"],en:"Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.",tl:"Kapayapaan ang iniiwan ko sa inyo; ang aking kapayapaan ay ibinibigay ko sa inyo: hindi gaya ng pagbibigay ng sanglibutan, ay ibinibigay ko sa inyo. Huwag manglumo ang inyong puso, ni mangatakot man."},
+ {r:["Psalm 55:22","Awit 55:22"],en:"Cast thy burden upon the LORD, and he shall sustain thee: he shall never suffer the righteous to be moved.",tl:"Ibigay mo sa Panginoon ang iyong pasanin, at kaniyang aalalayan ka: hindi niya pababayaang makilos magpakailan man ang matuwid."},
+ {r:["Isaiah 41:10","Isaias 41:10"],en:"Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee; yea, I will uphold thee with the right hand of my righteousness.",tl:"Huwag kang matakot; sapagka’t ako’y sumasaiyo: huwag kang manglupaypay; sapagka’t ako’y iyong Dios: aking papalakasin ka; oo, aking tutulungan ka; oo, aking aalalayan ka ng kanang kamay ng aking katuwiran."}
+],
+tired:[
+ {r:["Isaiah 40:31","Isaias 40:31"],en:"But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.",tl:"Nguni’t ang nangaghihintay sa Panginoon ay magbabagong lakas; sila’y sasampa na may mga pakpak na gaya ng mga agila; sila’y magsisitakbo, at hindi manganghihina; sila’y magsisilakad, at hindi mangahihimatay."},
+ {r:["Psalm 4:8","Awit 4:8"],en:"I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.",tl:"Ako’y mahihiga at matutulog na payapa; sapagka’t ikaw, Panginoon, ang nagpapatahan sa akin na magisa na tiwasay."},
+ {r:["Matthew 11:28","Mateo 11:28"],en:"Come unto me, all ye that labour and are heavy laden, and I will give you rest.",tl:"Magsiparito sa akin, kayong lahat na nangapapagal at nangabibigatang lubha, at kayo’y aking papagpapahingahin."},
+ {r:["Psalm 23:1","Awit 23:1"],en:"The LORD is my shepherd; I shall not want.",tl:"Ang Panginoon ay aking pastor; hindi ako magkukulang."},
+ {r:["Psalm 46:1","Awit 46:1"],en:"God is our refuge and strength, a very present help in trouble.",tl:"Ang Dios ay ating kanlungan at lakas, isang pagtulong na laging nasumpungan sa kabagabagan."}
+],
+hope:[
+ {r:["Romans 15:13","Roma 15:13"],en:"Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.",tl:"Ngayon ang Dios ng pagasa ay punuin kayo ng buong kagalakan at kapayapaan sa pananampalataya, upang kayo’y managana sa pagasa, sa kapangyarihan ng Espiritu Santo."},
+ {r:["Lamentations 3:22-23","Mga Panaghoy 3:22-23"],en:"It is of the LORD’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.",tl:"Dahil sa mga kagandahang-loob ng Panginoon ay hindi tayo nangauubos, sapagka’t ang kaniyang mga habag ay hindi nagkukulang. Bago sa tuwing umaga: dakila ang iyong pagtatapat."},
+ {r:["Jeremiah 29:11","Jeremias 29:11"],en:"For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",tl:"Sapagka’t nalalaman ko ang mga pagiisip na iniisip ko tungkol sa inyo, sabi ng Panginoon, mga pagiisip na kapayapaan, at hindi sa kasamaan, upang bigyan kayo ng kinabukasan at pagasa."},
+ {r:["Romans 8:28","Roma 8:28"],en:"And we know that all things work together for good to them that love God, to them who are the called according to his purpose.",tl:"At nalalaman natin na sa mga umiibig sa Dios ay gumagawang magkakasama sa ikabubuti ng lahat ng mga bagay, sa makatuwid baga’y sa mga tinawag ayon sa kaniyang nasa."},
+ {r:["Ecclesiastes 3:1","Eclesiastes 3:1"],en:"To every thing there is a season, and a time to every purpose under the heaven.",tl:"Sa bawa’t bagay ay may kapanahunan, at panahon sa bawa’t panukala sa silong ng langit."}
+],
+brave:[
+ {r:["Deuteronomy 31:6","Deuteronomio 31:6"],en:"Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.",tl:"Kayo’y magpakalakas at magpakatapang, huwag kayong matakot ni masindak man sa kanila: sapagka’t ang Panginoon mong Dios, siya ang yumayaong kasama mo; hindi ka niya bibiguin ni pababayaan ka man."},
+ {r:["Joshua 1:9","Josue 1:9"],en:"Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.",tl:"Di ba iniutos ko sa iyo? Magpakalakas ka at magpakatapang; huwag kang matakot, ni manglupaypay: sapagka’t ang Panginoon mong Dios ay sumasaiyo saan ka man pumaroon."},
+ {r:["Philippians 4:13","Filipos 4:13"],en:"I can do all things through Christ which strengtheneth me.",tl:"Lahat ng mga bagay ay magagawa ko sa pamamagitan niya na nagpapalakas sa akin."},
+ {r:["Psalm 27:1","Awit 27:1"],en:"The LORD is my light and my salvation; whom shall I fear? the LORD is the strength of my life; of whom shall I be afraid?",tl:"Ang Panginoon ang aking liwanag at aking pagliligtas; sino ang aking katatakutan? Ang Panginoon ang katibayan ng aking buhay; sino ang aking pangingilagan?"},
+ {r:["Proverbs 3:5","Kawikaan 3:5"],en:"Trust in the LORD with all thine heart; and lean not unto thine own understanding.",tl:"Magtiwala ka sa Panginoon ng buong puso mo; at huwag kang manalig sa iyong sariling kaunawaan."}
+],
+glad:[
+ {r:["Philippians 4:4","Filipos 4:4"],en:"Rejoice in the Lord alway: and again I say, Rejoice.",tl:"Mangagalak kayong lagi sa Panginoon: muli kong sasabihin, Mangagalak kayo."},
+ {r:["Psalm 126:3","Awit 126:3"],en:"The LORD hath done great things for us; whereof we are glad.",tl:"Ang Panginoon ay gumawa ng mga dakilang bagay sa atin; na ating ikinagagalak."},
+ {r:["Nehemiah 8:10","Nehemias 8:10"],en:"The joy of the LORD is your strength.",tl:"Ang kagalakan sa Panginoon ay inyong kalakasan."},
+ {r:["Psalm 118:24","Awit 118:24"],en:"This is the day which the LORD hath made; we will rejoice and be glad in it.",tl:"Ito ang araw na ginawa ng Panginoon; tayo’y matuwa at magalak dito."},
+ {r:["Psalm 37:4","Awit 37:4"],en:"Delight thyself also in the LORD; and he shall give thee the desires of thine heart.",tl:"Magalak ka naman sa Panginoon; at ibibigay niya sa iyo ang nasa ng iyong puso."}
+]
+};
+var T={
+ tl:{title:"Talata para sa Puso",sub:"Pumili ng nararamdaman mo ngayon.",next:"Ibang talata",copy:"Kopyahin",copied:"Nakopya na!",ver:"Ang Dating Biblia (1905)",exh:"PALIWANAG",prh:"PANALANGIN",fav:"♡ I-save sa paborito",faved:"♥ Nasa paborito",favh:"MGA PABORITO KO",none:"Wala pang paborito. Pindutin ang ♡ para i-save ang talata.",rm:"Alisin"},
+ en:{title:"Verse for Your Heart",sub:"Pick how you feel right now.",next:"Another verse",copy:"Copy",copied:"Copied!",ver:"King James Version",exh:"IN SIMPLE WORDS",prh:"PRAYER",fav:"♡ Save to favorites",faved:"♥ Saved",favh:"MY FAVORITES",none:"No favorites yet. Tap ♡ to save a verse.",rm:"Remove"}
+};
+var EX={
+"Ephesians 4:26":{en:"Feeling angry is not a sin, but don’t let it lead you to do wrong. Deal with it before the day ends so it doesn’t grow into bitterness.",tl:"Hindi kasalanan ang magalit, pero huwag mo itong hayaang humantong sa pagkakamali. Harapin ito bago matapos ang araw para hindi ito maging sama ng loob."},
+"Proverbs 15:1":{en:"A gentle reply calms a heated moment, while harsh words make it worse. When you’re hurt, choose softness.",tl:"Ang mahinahong sagot ay nagpapakalma sa mainit na sitwasyon, habang ang masasakit na salita ay nagpapalala. Kapag nasaktan ka, piliin ang malumanay."},
+"James 1:19":{en:"Listen first, speak slowly, and be slow to get angry. A pause gives you time to calm down before you say something you’ll regret.",tl:"Making muna, mag-isip bago magsalita, at huwag agad magalit. Ang sandaling pagtigil ay nagbibigay-daan para kumalma ka bago ka makapagsalita ng pagsisisihan mo."},
+"Psalm 37:8":{en:"Let go of your anger, because holding on to it only hurts you and can lead you to do harm. Peace starts when you release it.",tl:"Bitawan mo ang galit dahil ikaw lang ang nasasaktan kapag kinikimkim mo ito, at maaari ka pang humantong sa masama. Nagsisimula ang kapayapaan kapag pinakawalan mo ito."},
+"Hebrews 13:5":{en:"God promises He will never leave or abandon you. Even when everyone else walks away, He stays.",tl:"Pangako ng Diyos na hindi ka Niya iiwan o pababayaan. Kahit lumayo ang lahat, nananatili Siya."},
+"Psalm 139:7-8":{en:"There is nowhere you can go where God is not already there. Even in your loneliest, darkest moments, He is with you.",tl:"Walang lugar na pupuntahan mo na wala ang Diyos. Kahit sa pinakamalungkot at pinakamadilim mong sandali, kasama mo Siya."},
+"Matthew 28:20":{en:"Jesus promises to be with you always, every day, until the end. You never face a day alone.",tl:"Pangako ni Jesus na lagi Siyang kasama mo, araw-araw hanggang sa wakas. Hindi mo hinaharap ang anumang araw na mag-isa."},
+"John 14:18":{en:"Jesus says He will not leave you like an orphan. He comes to you, so you are never left abandoned.",tl:"Sinasabi ni Jesus na hindi ka Niya iiwang parang ulila. Lumalapit Siya sa iyo, kaya hindi ka pinabayaan."},
+"Colossians 3:13":{en:"Be patient with people and forgive them, just as Christ forgave you. Forgiving doesn’t say it didn’t hurt, it frees you from carrying the hurt.",tl:"Maging matiyaga sa kapwa at magpatawad, gaya ng pagpapatawad ni Cristo sa iyo. Hindi sinasabi ng pagpapatawad na hindi ka nasaktan, pinalalaya ka nito sa pasan na sakit."},
+"Matthew 6:14":{en:"When you forgive others, you reflect the forgiveness God gives you. It’s a step toward your own peace.",tl:"Kapag nagpapatawad ka, ipinapakita mo ang pagpapatawad na ibinibigay ng Diyos sa iyo. Hakbang ito patungo sa sarili mong kapayapaan."},
+"Luke 6:37":{en:"Don’t judge or condemn, and instead forgive. The mercy you give comes back to you.",tl:"Huwag humatol o magparusa, sa halip ay magpatawad. Ang awa na ibinibigay mo ay babalik sa iyo."},
+"Psalm 103:12":{en:"When God forgives, He removes our mistakes as far as east is from west. You can ask for that same fresh start, and give it to others.",tl:"Kapag nagpapatawad ang Diyos, inilalayo Niya ang ating mga pagkakamali nang kasinlayo ng silangan sa kanluran. Pwede kang humingi ng ganitong bagong simula, at ibigay rin ito sa iba."},
+"Psalm 126:5":{en:"Tears are not wasted. The pain you are sowing now like seeds will one day grow into joy.",tl:"Hindi nasasayang ang luha. Ang sakit na itinatanim mo ngayon ay darating na bunga ng kagalakan balang araw."},
+"Matthew 5:4":{en:"Jesus says those who grieve are not forgotten. Comfort is promised to you, so it is okay to mourn and be sad.",tl:"Sinasabi ni Jesus na hindi nakakalimutan ang mga nagdadalamhati. Pangako ang kaaliwan, kaya okay lang magluksa at malungkot."},
+"Philippians 4:6":{en:"Instead of worrying over everything, talk to God about it. Tell Him what you need and thank Him, and your heart will feel lighter.",tl:"Sa halip na mag-alala sa lahat ng bagay, kausapin mo ang Diyos. Sabihin mo ang kailangan mo at magpasalamat ka, at gagaan ang loob mo."},
+"Matthew 6:34":{en:"Don’t let tomorrow’s worries ruin today. Each day has enough troubles of its own, so take life one day at a time.",tl:"Huwag hayaang sirain ng alalahanin sa bukas ang ngayon. May sapat nang problema ang bawat araw, kaya isa-isahin lang ang araw-araw."},
+"Isaiah 40:31":{en:"When you are worn out, waiting on God gives new strength. He lifts you up like an eagle so you can keep going without giving up.",tl:"Kapag pagod ka na, ang pag-asa sa Diyos ay nagbibigay ng bagong lakas. Itataas ka Niya na parang agila para magpatuloy ka nang hindi sumusuko."},
+"Psalm 4:8":{en:"You can rest peacefully because God keeps you safe. Even on restless nights, you can lie down and sleep without fear.",tl:"Makakapagpahinga ka nang payapa dahil iniingatan ka ng Diyos. Kahit sa magulong gabi, pwede kang humiga at matulog nang walang takot."},
+"Romans 15:13":{en:"This is a prayer that God fills you with joy, peace, and hope. Hope is not something you make alone, it is a gift He gives as you trust Him.",tl:"Panalangin ito na punuin ka ng Diyos ng saya, kapayapaan, at pag-asa. Hindi mo ito nililikha mag-isa, regalo ito ng Diyos habang nagtitiwala ka sa Kanya."},
+"Lamentations 3:22-23":{en:"God’s kindness never runs out. Every morning is a fresh start with new mercy, no matter how hard yesterday was.",tl:"Hindi nauubos ang kabutihan ng Diyos. Bagong simula at bagong awa ang bawat umaga, gaano man kahirap ang kahapon."},
+"Deuteronomy 31:6":{en:"You can be brave because God walks with you. He will not fail you or leave you, even when you feel alone.",tl:"Pwede kang maging matapang dahil kasama mong lumalakad ang Diyos. Hindi ka Niya bibiguin o iiwan, kahit pakiramdam mo ay mag-isa ka."},
+"Philippians 4:4":{en:"Joy in God doesn’t depend on your mood. Even on hard days, you can choose to find gladness in Him.",tl:"Hindi nakadepende sa mood mo ang saya sa Diyos. Kahit sa mahihirap na araw, pwede mong piliing magalak sa Kanya."},
+"Psalm 126:3":{en:"Look back and remember the good God has done. Gratitude for what He has already done brings gladness today.",tl:"Balikan at alalahanin ang mga kabutihang ginawa na ng Diyos. Ang pasasalamat sa mga nagawa Niya ay nagdudulot ng saya ngayon."},
+"Nehemiah 8:10":{en:"Joy from God is a source of strength. When you feel weak, His joy can carry you through.",tl:"Ang saya na galing sa Diyos ay pinagmumulan ng lakas. Kapag mahina ka, kaya kang buhatin ng Kanyang kagalakan."},
+"Psalm 34:18":{en:"God stays close when your heart is hurting. You are not alone in your pain, and He rescues those who feel crushed inside.",tl:"Hindi lumalayo ang Diyos kapag nasasaktan ka. Kasama mo Siya sa sakit, at inililigtas Niya ang mga durog ang loob."},
+"Psalm 147:3":{en:"God doesn’t only notice your pain, He heals it. Like a caring doctor, He bandages the wounds of a broken heart.",tl:"Hindi lang nakikita ng Diyos ang sakit mo, ginagamot Niya ito. Parang mabait na doktor na binabalot ang sugat ng pusong nasaktan."},
+"Psalm 30:5":{en:"Painful seasons don’t last forever. You may cry through the night, but morning always comes, and joy comes with it.",tl:"Hindi habambuhay ang sakit. Maaaring umiyak ka buong gabi, pero darating ang umaga at kasama nito ang saya."},
+"Revelation 21:4":{en:"This is God’s promise of a future with no more tears, pain, or grief. Your sorrow now is real, but it is not the end of the story.",tl:"Pangako ito ng Diyos na darating ang panahong wala nang luha, sakit, at lungkot. Totoo ang nararamdaman mo ngayon, pero hindi ito ang katapusan ng kwento."},
+"Psalm 51:10":{en:"A prayer for a fresh start. Ask God to clean away bitterness and give you a new, steady spirit as you heal.",tl:"Panalangin ito para sa bagong simula. Hilingin sa Diyos na alisin ang sama ng loob at bigyan ka ng bago at matatag na espiritu habang naghihilom ka."},
+"1 Peter 5:7":{en:"You don’t have to carry your worries alone. Hand them to God, because He truly cares about what you’re going through.",tl:"Hindi mo kailangang pasanin mag-isa ang mga alalahanin mo. Ipaubaya mo sa Diyos dahil totoong nagmamalasakit Siya sa iyo."},
+"John 14:27":{en:"Jesus offers a peace that doesn’t depend on your situation. The world’s peace fades when problems come, but His stays, so you can calm your heart and let go of fear.",tl:"Nag-aalok si Jesus ng kapayapaang hindi nakadepende sa sitwasyon mo. Nawawala ang kapayapaan ng mundo kapag may problema, pero ang Kanya ay nananatili, kaya pwede mong payapain ang puso mo at bitawan ang takot."},
+"Psalm 55:22":{en:"Give your heavy burdens to God instead of holding them tight. He will hold you up and keep you from falling apart.",tl:"Ibigay mo sa Diyos ang mabibigat mong pasanin sa halip na ikaw lang ang magdala. Aalalayan ka Niya para hindi ka tuluyang bumagsak."},
+"Isaiah 41:10":{en:"God tells you not to be afraid because He is with you. He promises to strengthen you, help you, and hold you up when you feel weak.",tl:"Sinasabi ng Diyos na huwag kang matakot dahil kasama mo Siya. Pangako Niyang palalakasin ka, tutulungan, at aalalayan kapag mahina ka."},
+"Matthew 11:28":{en:"Jesus invites anyone who is tired and overwhelmed to come to Him. He doesn’t ask you to fix everything first, He simply offers rest.",tl:"Inaanyayahan ni Jesus ang sinumang pagod at nabibigatan na lumapit sa Kanya. Hindi Niya hinihinging ayusin mo muna ang lahat, pahinga ang alok Niya."},
+"Psalm 23:1":{en:"A shepherd cares for his sheep and provides what they need. If God is your shepherd, you will be looked after and won’t be left lacking.",tl:"Inaalagaan ng pastol ang kanyang mga tupa at ibinibigay ang kailangan nila. Kung ang Diyos ang pastol mo, aalagaan ka at hindi ka magkukulang."},
+"Psalm 46:1":{en:"God is a safe place to run to and a source of strength. When trouble comes, He is already there to help.",tl:"Ang Diyos ay ligtas na takbuhan at pinagkukunan ng lakas. Kapag may problema, nandiyan na Siya para tumulong."},
+"Jeremiah 29:11":{en:"God has good plans for you, not to harm you but to give you a future and hope. Even when life looks broken now, your story isn’t over.",tl:"May magagandang plano ang Diyos para sa iyo, hindi para saktan ka kundi bigyan ng kinabukasan at pag-asa. Kahit sira ang tingin mo sa buhay ngayon, hindi pa tapos ang kwento mo."},
+"Romans 8:28":{en:"God can use even painful things for something good in the lives of those who love Him. It doesn’t mean the pain is good, but that it won’t be wasted.",tl:"Kayang gamitin ng Diyos kahit ang masasakit na bagay para sa ikabubuti ng mga umiibig sa Kanya. Hindi ibig sabihing mabuti ang sakit, pero hindi ito masasayang."},
+"Ecclesiastes 3:1":{en:"Life has different seasons: a time to cry and a time to laugh, a time to lose and a time to heal. This hard season will pass.",tl:"May iba’t ibang panahon ang buhay: may panahong umiyak at may panahong tumawa, may mawala at may maghilom. Lilipas din ang mahirap na panahong ito."},
+"Joshua 1:9":{en:"God commands you to be strong and brave, and gives the reason: He is with you wherever you go. Courage comes from not being alone.",tl:"Inuutusan ka ng Diyos na magpakalakas at magpakatapang, at ang dahilan ay kasama mo Siya saan ka man pumunta. Nanggagaling ang tapang sa hindi mo pag-iisa."},
+"Philippians 4:13":{en:"Paul says he can face anything because Christ gives him strength. It isn’t about getting whatever you want, but about enduring and moving forward with God’s help.",tl:"Sinasabi ni Pablo na kaya niyang harapin ang anumang pagsubok dahil si Cristo ang nagbibigay ng lakas. Hindi ito tungkol sa pagkuha ng lahat ng gusto mo, kundi sa pagtitiis at pagsulong sa tulong ng Diyos."},
+"Psalm 27:1":{en:"If God is your light and protector, there is no reason to live in fear. He guides you through dark times and keeps you safe.",tl:"Kung ang Diyos ang iyong ilaw at tagapagtanggol, wala kang dapat katakutan. Ginagabayan ka Niya sa madilim na panahon at iniingatan ka."},
+"Proverbs 3:5":{en:"Trust God fully, even when things don’t make sense. Your own understanding is limited, but He sees the whole picture.",tl:"Magtiwala ka nang lubos sa Diyos kahit hindi mo maintindihan ang nangyayari. Limitado ang pang-unawa mo, pero nakikita Niya ang kabuuan."},
+"Psalm 118:24":{en:"Every day is a gift from God. Choose to be glad in it, even for small things, because today is worth celebrating.",tl:"Regalo ng Diyos ang bawat araw. Piliin mong magalak dito, kahit sa maliliit na bagay, dahil karapat-dapat ipagdiwang ang araw na ito."},
+"Psalm 37:4":{en:"When you find your joy in God, your heart’s desires begin to line up with what is truly good for you. He gives what really satisfies.",tl:"Kapag sa Diyos ka nagagalak, ang mga hangarin ng puso mo ay umaayon sa tunay na makabubuti sa iyo. Ibibigay Niya ang tunay na makapagpapasaya."}
+};
+var PR={
+"Ephesians 4:26":{tl:"Ama, tulungan Ninyo po akong harapin ang galit ko nang hindi nagkakasala. Bigyan Ninyo ako ng kapayapaan bago matapos ang araw. Amen.",en:"Father, help me deal with my anger without sinning. Give me peace before the day ends. Amen."},
+"Proverbs 15:1":{tl:"Ama, bigyan Ninyo po ako ng malumanay na puso at mga salita, lalo na kapag nasasaktan ako. Amen.",en:"Father, give me a gentle heart and gentle words, especially when I am hurting. Amen."},
+"James 1:19":{tl:"Ama, turuan Ninyo po akong making muna at maging mahinahon. Pigilan Ninyo ang bibig ko sa mga salitang makakasakit. Amen.",en:"Father, teach me to listen first and stay calm. Guard my mouth from hurtful words. Amen."},
+"Psalm 37:8":{tl:"Ama, ibinibigay ko po sa Inyo ang galit ko. Palitan Ninyo ito ng kapayapaan. Amen.",en:"Father, I give You my anger. Replace it with peace. Amen."},
+"Hebrews 13:5":{tl:"Ama, salamat po sa pangakong hindi Ninyo ako iiwan. Ipadama Ninyo po ang presensya Ninyo ngayon. Amen.",en:"Father, thank You for Your promise never to leave me. Let me feel Your presence right now. Amen."},
+"Psalm 139:7-8":{tl:"Ama, salamat po dahil kahit saan ako magpunta ay nandiyan Kayo. Samahan Ninyo ako sa gabing ito. Amen.",en:"Father, thank You that wherever I go, You are there. Stay with me tonight. Amen."},
+"Matthew 28:20":{tl:"Ama, salamat po sa pangako ni Jesus na lagi Siyang kasama ko. Tulungan Ninyo akong hindi makaramdam ng pag-iisa. Amen.",en:"Father, thank You for Jesus’ promise to always be with me. Help me not feel alone. Amen."},
+"John 14:18":{tl:"Ama, ayaw ko pong maramdamang ulila ako. Lumapit Kayo po sa akin at yakapin ako. Amen.",en:"Father, I don’t want to feel abandoned. Come close to me and hold me. Amen."},
+"Colossians 3:13":{tl:"Ama, ayaw ko pong magkimkim ng sakit. Tulungan Ninyo akong magpatawad gaya ng pagpapatawad ni Cristo sa akin. Amen.",en:"Father, I don’t want to carry this hurt. Help me forgive as Christ forgave me. Amen."},
+"Matthew 6:14":{tl:"Ama, bigyan Ninyo po ako ng pusong marunong magpatawad. Gawin Ninyo akong mas mahabagin. Amen.",en:"Father, give me a heart that can forgive. Make me more compassionate. Amen."},
+"Luke 6:37":{tl:"Ama, tulungan Ninyo po akong bitawan ang paghatol. Turuan Ninyo akong magpatawad. Amen.",en:"Father, help me let go of judging. Teach me to forgive. Amen."},
+"Psalm 103:12":{tl:"Ama, salamat po sa pagpapatawad Ninyo sa akin. Tulungan Ninyo akong ibigay rin ito sa iba. Amen.",en:"Father, thank You for forgiving me. Help me give that same forgiveness to others. Amen."},
+"Psalm 34:18":{tl:"Ama, salamat po dahil malapit Kayo sa akin ngayong durog ang puso ko. Yakapin Ninyo po ako at pagalingin ang sakit ko. Amen.",en:"Father, thank You for being close to me while my heart is broken. Hold me and heal my pain. Amen."},
+"Psalm 147:3":{tl:"Ama, Kayo po ang manggagamot ng pusong sugatan. Gamutin Ninyo po ang mga sugat ko, dahan-dahan at lubusan. Amen.",en:"Father, You are the healer of wounded hearts. Please bind up my wounds, gently and completely. Amen."},
+"Psalm 30:5":{tl:"Ama, bigyan Ninyo po ako ng lakas sa mahahabang gabi ng pag-iyak. Hinihintay ko po ang umaga at ang saya na dala Ninyo. Amen.",en:"Father, give me strength through the long nights of crying. I wait for the morning and the joy You bring. Amen."},
+"Revelation 21:4":{tl:"Ama, salamat po sa pangako Ninyong papahirin ang bawat luha. Tulungan Ninyo po akong humawak sa pag-asang ito ngayon. Amen.",en:"Father, thank You for Your promise to wipe away every tear. Help me hold on to this hope today. Amen."},
+"Psalm 51:10":{tl:"Ama, lumikha Kayo po sa akin ng malinis na puso. Alisin Ninyo ang sama ng loob at bigyan ako ng bagong simula. Amen.",en:"Father, create in me a clean heart. Take away my bitterness and give me a fresh start. Amen."},
+"Psalm 126:5":{tl:"Ama, inilalagay ko po sa Inyong mga kamay ang mga luha ko. Hayaan Ninyo pong umani ako ng kagalakan sa tamang panahon. Amen.",en:"Father, I place my tears in Your hands. Let me reap joy in Your perfect time. Amen."},
+"Matthew 5:4":{tl:"Ama, aliwin Ninyo po ako sa aking pagdadalamhati. Ipadama Ninyo sa akin na hindi ako nag-iisa. Amen.",en:"Father, comfort me in my sorrow. Let me feel that I am not alone. Amen."},
+"1 Peter 5:7":{tl:"Ama, ipinagkakatiwala ko po sa Inyo ang lahat ng alalahanin ko. Salamat po sa malasakit Ninyo sa akin. Amen.",en:"Father, I give You all my worries. Thank You for caring for me. Amen."},
+"John 14:27":{tl:"Ama, bigyan Ninyo po ako ng kapayapaang mula sa Inyo. Payapain Ninyo ang puso ko at alisin ang takot. Amen.",en:"Father, give me Your peace. Calm my heart and take away my fear. Amen."},
+"Psalm 55:22":{tl:"Ama, ibinibigay ko po sa Inyo ang mabigat kong pasanin. Alalayan Ninyo po ako para hindi ako bumagsak. Amen.",en:"Father, I give You my heavy burden. Hold me up so I do not fall. Amen."},
+"Isaiah 41:10":{tl:"Ama, salamat po dahil kasama ko Kayo. Palakasin Ninyo po ako at alalayan kapag nanghihina ako. Amen.",en:"Father, thank You for being with me. Strengthen me and hold me up when I am weak. Amen."},
+"Philippians 4:6":{tl:"Ama, dinadala ko po sa Inyo ang lahat ng kailangan ko. Salamat po, at bigyan Ninyo ako ng payapang puso. Amen.",en:"Father, I bring You everything I need. Thank You, and give me a peaceful heart. Amen."},
+"Matthew 6:34":{tl:"Ama, tulungan Ninyo po akong mabuhay isang araw sa isang pagkakataon. Ipinagkakatiwala ko po sa Inyo ang bukas. Amen.",en:"Father, help me live one day at a time. I trust tomorrow to You. Amen."},
+"Matthew 11:28":{tl:"Ama, pagod na po ako. Lumalapit ako sa Inyo para magpahinga. Amen.",en:"Father, I am tired. I come to You for rest. Amen."},
+"Psalm 23:1":{tl:"Ama, salamat po sa pag-aalaga Ninyo bilang aking pastol. Gabayan Ninyo po ako at ibigay ang kailangan ko. Amen.",en:"Father, thank You for caring for me as my shepherd. Guide me and provide what I need. Amen."},
+"Psalm 46:1":{tl:"Ama, Kayo po ang aking kanlungan at lakas. Tumatakbo ako sa Inyo sa oras ng problema. Amen.",en:"Father, You are my refuge and strength. I run to You in my time of trouble. Amen."},
+"Isaiah 40:31":{tl:"Ama, bigyan Ninyo po ako ng bagong lakas. Tulungan Ninyo akong magpatuloy nang hindi sumusuko. Amen.",en:"Father, renew my strength. Help me keep going without giving up. Amen."},
+"Psalm 4:8":{tl:"Ama, bigyan Ninyo po ako ng payapang pagtulog ngayong gabi. Iniingatan Ninyo ako, at panatag ako sa Inyo. Amen.",en:"Father, grant me peaceful sleep tonight. You keep me safe, and I rest in You. Amen."},
+"Jeremiah 29:11":{tl:"Ama, salamat po sa magagandang plano Ninyo para sa akin. Tulungan Ninyo akong magtiwala kahit hindi ko pa ito nakikita. Amen.",en:"Father, thank You for Your good plans for me. Help me trust even when I cannot see them yet. Amen."},
+"Romans 8:28":{tl:"Ama, gamitin Ninyo po sa kabutihan ang sakit na pinagdaraanan ko. Nagtitiwala po ako sa Inyo. Amen.",en:"Father, use the pain I am going through for good. I trust You. Amen."},
+"Ecclesiastes 3:1":{tl:"Ama, tulungan Ninyo po akong tanggapin ang panahong ito. Alam kong lilipas din ito at darating ang bagong panahon. Amen.",en:"Father, help me accept this season. I know it will pass and a new season will come. Amen."},
+"Romans 15:13":{tl:"Ama, Diyos ng pag-asa, punuin Ninyo po ako ng saya at kapayapaan. Pasaganahin Ninyo ang pag-asa ko. Amen.",en:"Father, God of hope, fill me with joy and peace. Let my hope overflow. Amen."},
+"Lamentations 3:22-23":{tl:"Ama, salamat po sa bagong awa Ninyo tuwing umaga. Tulungan Ninyo akong magsimulang muli ngayon. Amen.",en:"Father, thank You for Your new mercies every morning. Help me start again today. Amen."},
+"Joshua 1:9":{tl:"Ama, bigyan Ninyo po ako ng tapang at lakas. Salamat po dahil kasama ko Kayo saan man ako pumunta. Amen.",en:"Father, give me courage and strength. Thank You for being with me wherever I go. Amen."},
+"Philippians 4:13":{tl:"Ama, sa tulong Ninyo po, kaya kong harapin ang araw na ito. Palakasin Ninyo ako. Amen.",en:"Father, with Your help I can face today. Make me strong. Amen."},
+"Psalm 27:1":{tl:"Ama, Kayo po ang aking liwanag. Alisin Ninyo ang takot ko at gabayan ako sa dilim. Amen.",en:"Father, You are my light. Take away my fear and guide me through the dark. Amen."},
+"Proverbs 3:5":{tl:"Ama, nagtitiwala po ako sa Inyo nang buong puso, kahit hindi ko pa naiintindihan ang lahat. Amen.",en:"Father, I trust You with all my heart, even when I do not understand everything. Amen."},
+"Deuteronomy 31:6":{tl:"Ama, salamat po dahil hindi Ninyo ako iiwan. Bigyan Ninyo po ako ng tapang na harapin ang bukas. Amen.",en:"Father, thank You for never leaving me. Give me courage to face tomorrow. Amen."},
+"Psalm 118:24":{tl:"Ama, salamat po sa araw na ito. Tulungan Ninyo akong magalak at magpasalamat. Amen.",en:"Father, thank You for today. Help me rejoice and be grateful. Amen."},
+"Psalm 37:4":{tl:"Ama, Kayo po ang aking kagalakan. Ihanay Ninyo ang puso ko sa kung ano ang tunay na mabuti. Amen.",en:"Father, You are my joy. Line up my heart with what is truly good. Amen."},
+"Philippians 4:4":{tl:"Ama, tulungan Ninyo po akong magalak sa Inyo kahit sa mahihirap na araw. Amen.",en:"Father, help me find joy in You even on hard days. Amen."},
+"Psalm 126:3":{tl:"Ama, salamat po sa lahat ng kabutihang ginawa Ninyo na sa buhay ko. Pinupuno Ninyo ang puso ko ng saya. Amen.",en:"Father, thank You for all the good You have done in my life. You fill my heart with gladness. Amen."},
+"Nehemiah 8:10":{tl:"Ama, hayaan Ninyong ang kagalakang galing sa Inyo ang maging lakas ko ngayon. Amen.",en:"Father, let Your joy be my strength today. Amen."}
+};
+var lang="tl",mood="heart",cur=0;
+var $=function(i){return document.getElementById(i)};
+function renderMoods(){
+  $("moods").innerHTML="";
+  moods.forEach(function(m){
+    var b=document.createElement("button");
+    b.textContent=m[lang];b.className=m.id===mood?"on":"";
+    b.onclick=function(){mood=m.id;cur=-1;pick();renderMoods()};
+    $("moods").appendChild(b);
+  });
+}
+function pick(){
+  var list=V[mood],n;
+  do{n=Math.floor(Math.random()*list.length)}while(list.length>1&&n===cur);
+  cur=n;draw();
+}
+function draw(){
+  var v=V[mood][cur],i=lang==="en"?0:1;
+  $("txt").textContent="“"+v[lang]+"”";
+  $("ref").textContent=v.r[i];
+  $("ver").textContent=T[lang].ver;
+  $("exh").textContent=T[lang].exh;
+  $("ext").textContent=EX[v.r[0]][lang];
+  $("prh").textContent=T[lang].prh;
+  $("prt").textContent=PR[v.r[0]][lang];
+  updFav();
+  $("txt").classList.remove("fade");void $("txt").offsetWidth;$("txt").classList.add("fade");
+}
+function ui(){
+  var t=T[lang];
+  $("title").textContent=t.title;$("sub").textContent=t.sub;
+  $("next").textContent=t.next;$("copy").textContent=t.copy;
+  document.documentElement.lang=lang==="tl"?"tl":"en";
+  $("tl").className=lang==="tl"?"on":"";$("en").className=lang==="en"?"on":"";
+  renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
+}
+$("tl").onclick=function(){lang="tl";ui()};
+$("en").onclick=function(){lang="en";ui()};
+$("next").onclick=pick;
+$("copy").onclick=function(){
+  var s=$("txt").textContent+" — "+$("ref").textContent;
+  try{navigator.clipboard.writeText(s).then(function(){$("msg").textContent=T[lang].copied},function(){$("msg").textContent=""})}catch(e){}
+  setTimeout(function(){$("msg").textContent=""},1800);
+};
+var favs=[];
+try{favs=JSON.parse(localStorage.getItem("verseFavs")||"[]")}catch(e){favs=[]}
+function saveFavs(){try{localStorage.setItem("verseFavs",JSON.stringify(favs))}catch(e){}}
+function findV(k){for(var m in V){for(var i=0;i<V[m].length;i++){if(V[m][i].r[0]===k)return [m,i]}}return null}
+function curKey(){return V[mood][cur].r[0]}
+function updFav(){$("fav").textContent=favs.indexOf(curKey())>-1?T[lang].faved:T[lang].fav}
+$("fav").onclick=function(){var k=curKey(),i=favs.indexOf(k);if(i>-1)favs.splice(i,1);else favs.push(k);saveFavs();updFav();renderFavs()};
+function renderFavs(){
+  var box=$("favs");box.innerHTML="";
+  var h=document.createElement("h2");h.textContent=T[lang].favh;box.appendChild(h);
+  if(!favs.length){var p0=document.createElement("p");p0.className="mute";p0.textContent=T[lang].none;box.appendChild(p0);return}
+  favs.forEach(function(k){
+    var f=findV(k);if(!f)return;var v=V[f[0]][f[1]];
+    var d=document.createElement("div");d.className="fv";
+    var x=document.createElement("button");x.textContent=T[lang].rm;
+    x.onclick=function(e){e.stopPropagation();favs.splice(favs.indexOf(k),1);saveFavs();renderFavs();updFav()};
+    var t=document.createElement("p");t.textContent="“"+v[lang]+"”";
+    var r=document.createElement("b");r.textContent=v.r[lang==="en"?0:1];
+    d.appendChild(x);d.appendChild(t);d.appendChild(r);
+    d.onclick=function(){mood=f[0];cur=f[1];renderMoods();draw();window.scrollTo(0,0)};
+    box.appendChild(d);
+  });
+}
+var FT={
+tl:["Mga talata: Ang Dating Biblia (1905), public domain. King James Version, public domain sa labas ng United Kingdom.","Rights in the Authorized (King James) Version in the United Kingdom are vested in the Crown.","Ang mga paliwanag at panalangin ay orihinal na gawa ng app na ito. Hindi ito kaakibat o inendorso ng Philippine Bible Society o ng anumang simbahan.","Para sa inspirasyon lamang ito at hindi kapalit ng propesyonal na tulong sa kalusugang pangkaisipan. Kung nahihirapan ka na, makipag-ugnayan sa National Center for Mental Health, sa lokal na emergency services, o sa taong pinagkakatiwalaan mo.","Privacy: hindi nangongolekta ng personal na impormasyon ang app na ito. Ang mga paborito mo ay nase-save lang sa sarili mong browser at hindi ipinapadala saan man."],
+en:["Verses: Ang Dating Biblia (1905), public domain. King James Version, public domain outside the United Kingdom.","Rights in the Authorized (King James) Version in the United Kingdom are vested in the Crown.","The explanations and prayers are original to this app. It is not affiliated with or endorsed by the Philippine Bible Society or any church.","For inspiration only, not a substitute for professional mental health care. If you are struggling, please contact the National Center for Mental Health, your local emergency services, or someone you trust.","Privacy: this app does not collect personal information. Your favorites are saved only in your own browser and are not sent anywhere."]
+};
+function renderFoot(){
+  var f=$("foot");f.innerHTML="";
+  FT[lang].forEach(function(s){var p=document.createElement("p");p.textContent=s;f.appendChild(p)});
+}
+ui();pick();
+</script>
+</body>
+</html>
