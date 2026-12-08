@@ -127,6 +127,14 @@ h1{font-size:26px;margin:0}
 </div>
 <section id="plan" style="display:none"></section>
 <div id="favs"></div>
+<div id="pop" class="dlg"><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="pt" style="padding:26px 22px">
+  <div style="font-size:34px;line-height:1" aria-hidden="true">🤍</div>
+  <h2 id="pt" style="margin:10px 0 8px;font-size:22px"></h2>
+  <p id="pb1" style="line-height:1.6;margin:8px 0"></p>
+  <p id="pb2" style="line-height:1.6;margin:8px 0;font-style:italic"></p>
+  <p id="pb3" style="line-height:1.5;margin:12px 0 4px;font-size:13.5px;color:var(--mute)"></p>
+  <button class="btn" id="pgo2" style="margin-top:14px"></button>
+</div></div>
 <div id="dlg" class="dlg"><div class="dbox">
   <img id="pv" alt="Verse card">
   <canvas id="cv" width="1080" height="1350"></canvas>
@@ -535,7 +543,7 @@ $("img").onclick=function(){stopSpeech();buildSw();drawCard();$("dlg").classList
 $("cl").onclick=closeDlg;
 $("oe").onchange=$("op").onchange=drawCard;
 $("dlg").onclick=function(e){if(e.target===$("dlg"))closeDlg()};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDlg()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDlg();closePop()}});
 function cardBlob(cb){$("cv").toBlob(cb,"image/png")}
 $("dl").onclick=function(){
   cardBlob(function(b){
@@ -564,7 +572,8 @@ var PLAN=[
 {k:"Lamentations 3:22-23",tl:{t:"Bagong simula",i:"Hindi pa tapos ang kwento mo. Bawat umaga ay bagong pagkakataon, at ayos lang kung kailangan mo pa ng oras.",q:"Ano ang isang maliit na hakbang na gagawin mo bukas?"},en:{t:"A new beginning",i:"Your story isn’t over. Every morning is a new chance, and it’s okay if you still need more time.",q:"What is one small step you will take tomorrow?"}}
 ];
 var PL={
-tl:{tab1:"Mga Talata",tab2:"7-Day Plan",sub:"Isang hakbang bawat araw, sa sarili mong bilis.",day:"Araw",locked:"Naka-lock",
+tl:{tab1:"Mga Talata",tab2:"7-Day Plan",sub:"Isang hakbang bawat araw, sa sarili mong bilis.",
+ pt:"Hindi ka nag-iisa",p1:"Isang gabay ito na samahan ka sa sandaling ito, at ilapit ka sa salita ng Diyos habang may bigat ka pa sa pakiramdam.",p2:"Hindi namin ipinapangako na gagaling ka sa loob ng 7 araw. Kung kailangan mo pa ng oras, ayos lang.",p3:"Kung napakabigat na ng nararamdaman mo, makipag-usap sa isang pinagkakatiwalaang tao o sa National Center for Mental Health.",go:"Magpatuloy",day:"Araw",locked:"Naka-lock",
  intro:"Isang talata, paliwanag, panalangin, at tanong bawat araw. Magbubukas ang susunod na araw 24 oras pagkatapos mong sagutan ang kasalukuyan.",
  released:"Napalaya na ang sagot mo. Salamat sa pagiging tapat.",wait:"Magbubukas ang susunod na araw sa loob ng:",
  waitnote:"Bumalik ka mamaya o bukas. Habang naghihintay, pwede kang magbasa ng mga talata sa tab na Mga Talata.",
@@ -574,7 +583,8 @@ tl:{tab1:"Mga Talata",tab2:"7-Day Plan",sub:"Isang hakbang bawat araw, sa sarili
  mine:"MGA NAPALAYA KO",reset:"Magsimula ulit",resetq:"Mabubura ang lahat ng sagot mo sa device na ito. Sigurado ka ba?",yes:"Oo, burahin",no:"Huwag",
  fin:"Natapos mo ang 7-Day Plan",fint:"Hindi ito nangangahulugang tapos na ang paghilom, pero malayo na ang narating mo. Kung kailangan mo pa ng oras, ayos lang. Pwede mong balikan ang mga talata anumang oras.",
  card:"Gumawa ng verse card",verses:"Pumunta sa mga talata"},
-en:{tab1:"Verses",tab2:"7-Day Plan",sub:"One step each day, at your own pace.",day:"Day",locked:"Locked",
+en:{tab1:"Verses",tab2:"7-Day Plan",sub:"One step each day, at your own pace.",
+ pt:"You are not alone",p1:"This is a guide to keep you company in this moment and bring you closer to God’s word while your heart still feels heavy.",p2:"We don’t promise you will be healed in 7 days. If you need more time, that is okay.",p3:"If what you feel is too heavy, please talk to someone you trust or the National Center for Mental Health.",go:"Continue",day:"Day",locked:"Locked",
  intro:"One verse, explanation, prayer, and question each day. The next day opens 24 hours after you answer the current one.",
  released:"Your answer has been released. Thank you for being honest.",wait:"The next day opens in:",
  waitnote:"Come back later or tomorrow. While you wait, you can read verses in the Verses tab.",
@@ -696,7 +706,11 @@ function renderTabs(){
   if(tab==="plan")renderPlan();
 }
 $("t1").onclick=function(){showTab("verses")};
-$("t2").onclick=function(){showTab("plan")};
+function openPop(){var L=PL[lang];$("pt").textContent=L.pt;$("pb1").textContent=L.p1;$("pb2").textContent=L.p2;$("pb3").textContent=L.p3;$("pgo2").textContent=L.go;$("pop").classList.add("open");$("pgo2").focus()}
+function closePop(){$("pop").classList.remove("open")}
+$("pgo2").onclick=closePop;
+$("pop").onclick=function(e){if(e.target===$("pop"))closePop()};
+$("t2").onclick=function(){var was=tab;showTab("plan");if(was!=="plan")openPop()};
 ui();pick();
 </script>
 </body>
