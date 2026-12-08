@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Verse for Your Heart</title>
+<title>Talata para sa Puso: Bible Verses Tagalog at English para sa Bawat Mood</title>
+<meta name="description" content="Libreng Bible verses sa Tagalog at English para sa pusong nasasaktan, balisa, pagod, galit, nag-iisa, at umaasa. May simpleng paliwanag at panalangin ang bawat talata.">
+<meta name="keywords" content="talata para sa puso, bible verses tagalog, bible verses for broken heart, ang dating biblia, talata sa biblia, panalangin, bible verse generator">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://talataparasapuso.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Talata para sa Puso: Bible Verses Tagalog at English">
+<meta property="og:description" content="Bible verses para sa bawat mood, may paliwanag at panalangin. Tagalog at English.">
+<meta property="og:url" content="https://talataparasapuso.vercel.app/">
+<meta property="og:locale" content="tl_PH">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Talata para sa Puso">
+<meta name="twitter:description" content="Bible verses para sa bawat mood, may paliwanag at panalangin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Talata para sa Puso","alternateName":"Verse for Your Heart","url":"https://talataparasapuso.vercel.app/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":["tl","en"],"description":"Bible verses sa Tagalog at English para sa bawat mood, may paliwanag at panalangin.","offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}</script>
 <style>
 :root{--bg:#f7f1e8;--card:#fffdf8;--ink:#3a3128;--mute:#8b7b6a;--acc:#a8763e;--acc2:#ecdcc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--card:#28221c;--ink:#f1e7d8;--mute:#b5a58f;--acc:#d9a566;--acc2:#3b3126}}
@@ -38,6 +52,10 @@ h1{font-size:26px;margin:0}
 #favs{margin-top:26px}
 #foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--acc2);color:var(--mute);font-size:12.5px;line-height:1.5}
 #foot p{margin:0 0 8px}
+.spk{font-size:16px;border:1px solid var(--acc2);background:var(--card);color:var(--ink);border-radius:50%;width:34px;height:34px;cursor:pointer;margin-left:6px;vertical-align:middle;padding:0}
+.spk.on,.btn.on{background:var(--acc);color:#fff}
+#about{margin-top:28px;color:var(--mute);font-size:14px;line-height:1.6}
+#about h2{font-size:15px;color:var(--acc);margin:0 0 6px}
 #favs h2{font-size:15px;letter-spacing:.5px;color:var(--acc);margin:0 0 10px}
 .fv{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.06);cursor:pointer}
 .fv p{margin:0 0 6px;line-height:1.5}
@@ -49,7 +67,7 @@ h1{font-size:26px;margin:0}
 <body>
 <main>
 <div class="top">
-  <h1 id="title">Verse for Your Heart</h1>
+  <h1 id="title">Talata para sa Puso</h1>
   <div class="lang"><button id="tl" class="on">Tagalog</button><button id="en">English</button></div>
 </div>
 <p class="sub" id="sub"></p>
@@ -57,17 +75,25 @@ h1{font-size:26px;margin:0}
 <div class="card">
   <p id="txt"></p>
   <p id="ref"></p>
+  <button class="spk" data-s="verse" aria-label="Listen to verse">🔊</button>
   <p id="ver"></p>
-  <div class="ex"><b id="exh"></b><p id="ext"></p></div>
-  <div class="ex pr"><b id="prh"></b><p id="prt"></p></div>
+  <div class="ex"><b id="exh"></b><button class="spk" data-s="ext" aria-label="Listen to explanation">🔊</button><p id="ext"></p></div>
+  <div class="ex pr"><b id="prh"></b><button class="spk" data-s="prt" aria-label="Listen to prayer">🔊</button><p id="prt"></p></div>
   <div class="row">
     <button class="btn" id="next"></button>
     <button class="btn ghost" id="copy"></button>
     <button class="btn ghost" id="fav"></button>
+    <button class="btn ghost" id="all"></button>
   </div>
   <p id="msg"></p>
 </div>
 <div id="favs"></div>
+<section id="about">
+  <h2>Tungkol sa Talata para sa Puso</h2>
+  <p>Libreng koleksyon ng mga talata sa Bibliya sa Tagalog at English para sa iba&rsquo;t ibang nararamdaman: wasak ang puso, balisa, pagod, umaasa, kailangan ng lakas, masaya, galit, nag-iisa, at nagpapatawad. May simpleng paliwanag at maikling panalangin ang bawat talata.</p>
+  <h2>About Verse for Your Heart</h2>
+  <p>A free collection of Bible verses in Tagalog and English for every mood: broken-hearted, anxious, weary, hopeful, needing courage, joyful, angry, lonely, and forgiving. Each verse comes with a plain-language explanation and a short prayer.</p>
+</section>
 <footer id="foot"></footer>
 </main>
 <script>
@@ -148,8 +174,8 @@ glad:[
 ]
 };
 var T={
- tl:{title:"Talata para sa Puso",sub:"Pumili ng nararamdaman mo ngayon.",next:"Ibang talata",copy:"Kopyahin",copied:"Nakopya na!",ver:"Ang Dating Biblia (1905)",exh:"PALIWANAG",prh:"PANALANGIN",fav:"♡ I-save sa paborito",faved:"♥ Nasa paborito",favh:"MGA PABORITO KO",none:"Wala pang paborito. Pindutin ang ♡ para i-save ang talata.",rm:"Alisin"},
- en:{title:"Verse for Your Heart",sub:"Pick how you feel right now.",next:"Another verse",copy:"Copy",copied:"Copied!",ver:"King James Version",exh:"IN SIMPLE WORDS",prh:"PRAYER",fav:"♡ Save to favorites",faved:"♥ Saved",favh:"MY FAVORITES",none:"No favorites yet. Tap ♡ to save a verse.",rm:"Remove"}
+ tl:{title:"Talata para sa Puso",sub:"Pumili ng nararamdaman mo ngayon.",next:"Ibang talata",copy:"Kopyahin",copied:"Nakopya na!",ver:"Ang Dating Biblia (1905)",exh:"PALIWANAG",prh:"PANALANGIN",fav:"♡ I-save sa paborito",faved:"♥ Nasa paborito",favh:"MGA PABORITO KO",none:"Wala pang paborito. Pindutin ang ♡ para i-save ang talata.",rm:"Alisin",all:"🔊 Pakinggan lahat",novoice:"Walang Tagalog na boses sa device mo, kaya maaaring hindi malinaw ang basa.",nospeech:"Hindi sinusuportahan ng browser mo ang boses."},
+ en:{title:"Verse for Your Heart",sub:"Pick how you feel right now.",next:"Another verse",copy:"Copy",copied:"Copied!",ver:"King James Version",exh:"IN SIMPLE WORDS",prh:"PRAYER",fav:"♡ Save to favorites",faved:"♥ Saved",favh:"MY FAVORITES",none:"No favorites yet. Tap ♡ to save a verse.",rm:"Remove",all:"🔊 Listen to all",novoice:"",nospeech:"Your browser does not support speech."}
 };
 var EX={
 "Ephesians 4:26":{en:"Feeling angry is not a sin, but don’t let it lead you to do wrong. Deal with it before the day ends so it doesn’t grow into bitterness.",tl:"Hindi kasalanan ang magalit, pero huwag mo itong hayaang humantong sa pagkakamali. Harapin ito bago matapos ang araw para hindi ito maging sama ng loob."},
@@ -262,6 +288,7 @@ function pick(){
   cur=n;draw();
 }
 function draw(){
+  stopSpeech();
   var v=V[mood][cur],i=lang==="en"?0:1;
   $("txt").textContent="“"+v[lang]+"”";
   $("ref").textContent=v.r[i];
@@ -279,7 +306,7 @@ function ui(){
   $("next").textContent=t.next;$("copy").textContent=t.copy;
   document.documentElement.lang=lang==="tl"?"tl":"en";
   $("tl").className=lang==="tl"?"on":"";$("en").className=lang==="en"?"on":"";
-  renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
+  $("all").textContent=T[lang].all;renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
 }
 $("tl").onclick=function(){lang="tl";ui()};
 $("en").onclick=function(){lang="en";ui()};
@@ -320,6 +347,32 @@ function renderFoot(){
   var f=$("foot");f.innerHTML="";
   FT[lang].forEach(function(s){var p=document.createElement("p");p.textContent=s;f.appendChild(p)});
 }
+var synth=window.speechSynthesis||null,speaking=null;
+function clearSpk(){Array.prototype.forEach.call(document.querySelectorAll(".spk,#all"),function(b){b.classList.remove("on")})}
+function stopSpeech(){if(synth)synth.cancel();clearSpk();speaking=null}
+function voiceFor(l){
+  var vs=synth.getVoices(),pref=l==="tl"?["fil","tl"]:["en"];
+  for(var i=0;i<pref.length;i++)for(var j=0;j<vs.length;j++)if(vs[j].lang.toLowerCase().replace("_","-").indexOf(pref[i])===0)return vs[j];
+  return null;
+}
+function speak(parts,btn){
+  if(!synth){$("msg").textContent=T[lang].nospeech;return}
+  var was=speaking===btn;stopSpeech();
+  if(was)return;
+  speaking=btn;btn.classList.add("on");
+  var v=voiceFor(lang);
+  if(lang==="tl"&&!v){$("msg").textContent=T[lang].novoice;setTimeout(function(){$("msg").textContent=""},4000)}
+  parts.forEach(function(t,i){
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang=lang==="tl"?"fil-PH":"en-US";if(v)u.voice=v;u.rate=0.92;
+    if(i===parts.length-1){u.onend=u.onerror=function(){clearSpk();speaking=null}}
+    synth.speak(u);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".spk"),function(b){
+  b.onclick=function(){var k=b.dataset.s;speak(k==="verse"?[$("txt").textContent,$("ref").textContent]:[$(k).textContent],b)};
+});
+$("all").onclick=function(){speak([$("txt").textContent,$("ref").textContent,$("exh").textContent,$("ext").textContent,$("prh").textContent,$("prt").textContent],$("all"))};
 ui();pick();
 </script>
 </body>

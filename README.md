@@ -9,6 +9,7 @@ save favorites.
 - Tagalog / English toggle
 - Explanation and prayer for every verse
 - Favorites list (saved in the visitor's own browser via localStorage)
+- Listen buttons (text-to-speech) using the browser's built-in voices; Tagalog voice depends on the device
 - No server, no accounts, no tracking
 
 ## Deploy
@@ -30,7 +31,7 @@ or any church.
 
 ## Privacy
 The app collects no personal information. Favorites are stored only in the
-visitor's browser. If you turn on Vercel Analytics or add third-party scripts,
+visitor's browser. Text-to-speech uses the browser's own voices (some browsers may use an online voice service). If you turn on Vercel Analytics or add third-party scripts,
 update the privacy notice in the page.
 
 ## Disclaimer
