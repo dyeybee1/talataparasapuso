@@ -5,7 +5,7 @@ with a plain-language explanation and a short prayer for each verse. Users can
 save favorites.
 
 ## Features
-- 9 moods, 45 verses
+- 10 moods, 50 verses
 - Tagalog / English toggle
 - Explanation and prayer for every verse
 - Favorites list (saved in the visitor's own browser via localStorage)
@@ -36,3 +36,9 @@ update the privacy notice in the page.
 
 ## Disclaimer
 For inspiration only. Not a substitute for professional mental health care.
+
+## Narration audio (optional, off by default)
+The listen buttons use the browser's built-in voices. `tools/generate_audio.py`
+can pre-generate MP3 narration with a TTS service (set `AUDIO={tl:true,...}` in
+`index.html` and add the files under `audio/`). Check the service's license and
+attribution terms first.

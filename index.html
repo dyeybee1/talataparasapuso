@@ -54,6 +54,30 @@ h1{font-size:26px;margin:0}
 #foot p{margin:0 0 8px}
 .spk{font-size:16px;border:1px solid var(--acc2);background:var(--card);color:var(--ink);border-radius:50%;width:34px;height:34px;cursor:pointer;margin-left:6px;vertical-align:middle;padding:0}
 .spk.on,.btn.on{background:var(--acc);color:#fff}
+#tabs{display:flex;gap:8px;margin:14px 0 4px}
+#tabs button{flex:1;font:inherit;font-size:15px;border:1px solid var(--acc2);background:var(--card);color:var(--ink);padding:10px;border-radius:22px;cursor:pointer}
+#tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#dots{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+.dot.d{background:var(--acc);border-color:var(--acc);color:#fff}
+.dot.c{border-color:var(--acc);color:var(--acc);font-weight:bold}
+.pcard{background:var(--card);border-radius:20px;padding:24px 20px;box-shadow:0 2px 16px rgba(0,0,0,.08);border-top:4px solid var(--acc);transition:opacity 1.2s,transform 1.2s}
+.pcard.fly{opacity:0;transform:translateY(-70px) scale(.96)}
+.pcard h2{font-size:21px;margin:0 0 6px}
+.pcard p{line-height:1.55;margin:8px 0}
+.pv{font-style:italic;font-size:19px}
+.pr2{color:var(--acc);font-weight:bold;font-size:14px}
+.pbox{background:var(--acc2);border-radius:14px;padding:12px 14px;margin-top:12px;text-align:left}
+.pbox b{color:var(--acc);font-size:12.5px;letter-spacing:.5px}
+.pq{font-size:19px;margin:18px 0 8px;font-weight:bold}
+.pcard textarea{width:100%;min-height:130px;font:inherit;font-size:16px;border:1px solid var(--acc2);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;resize:vertical}
+.cd{font-size:34px;text-align:center;margin:10px 0;color:var(--acc);font-variant-numeric:tabular-nums}
+.pm{color:var(--mute);font-size:13.5px}
+.past{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.past p{margin:4px 0;line-height:1.5}
+.past .qq{color:var(--mute);font-size:14px;font-style:italic}
+.past .aa{white-space:pre-wrap}
+#planmine h3{font-size:15px;letter-spacing:.5px;color:var(--acc);margin:26px 0 10px}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
 .dlg.open{display:flex}
 .dbox{background:var(--card);border-radius:18px;padding:14px;max-width:400px;width:100%;text-align:center;margin:auto}
@@ -82,6 +106,7 @@ h1{font-size:26px;margin:0}
   <h1 id="title">Talata para sa Puso</h1>
   <div class="lang"><button id="tl" class="on">Tagalog</button><button id="en">English</button></div>
 </div>
+<div id="tabs"><button id="t1" class="on"></button><button id="t2"></button></div>
 <p class="sub" id="sub"></p>
 <div id="moods"></div>
 <div class="card">
@@ -100,6 +125,7 @@ h1{font-size:26px;margin:0}
   </div>
   <p id="msg"></p>
 </div>
+<section id="plan" style="display:none"></section>
 <div id="favs"></div>
 <div id="dlg" class="dlg"><div class="dbox">
   <img id="pv" alt="Verse card">
@@ -111,9 +137,9 @@ h1{font-size:26px;margin:0}
 </div></div>
 <section id="about">
   <h2>Tungkol sa Talata para sa Puso</h2>
-  <p>Libreng koleksyon ng mga talata sa Bibliya sa Tagalog at English para sa iba&rsquo;t ibang nararamdaman: wasak ang puso, balisa, pagod, umaasa, kailangan ng lakas, masaya, galit, nag-iisa, at nagpapatawad. May simpleng paliwanag at maikling panalangin ang bawat talata.</p>
+  <p>Libreng koleksyon ng mga talata sa Bibliya sa Tagalog at English para sa iba&rsquo;t ibang nararamdaman: wasak ang puso, balisa, pagod, umaasa, kailangan ng lakas, masaya, galit, nag-iisa, nagpapatawad, at naguguluhan. May simpleng paliwanag at maikling panalangin ang bawat talata.</p>
   <h2>About Verse for Your Heart</h2>
-  <p>A free collection of Bible verses in Tagalog and English for every mood: broken-hearted, anxious, weary, hopeful, needing courage, joyful, angry, lonely, and forgiving. Each verse comes with a plain-language explanation and a short prayer.</p>
+  <p>A free collection of Bible verses in Tagalog and English for every mood: broken-hearted, anxious, weary, hopeful, needing courage, joyful, angry, lonely, forgiving, and confused. Each verse comes with a plain-language explanation and a short prayer.</p>
 </section>
 <footer id="foot"></footer>
 </main>
@@ -127,9 +153,17 @@ var moods=[
  {id:"glad",tl:"Masaya",en:"Joyful"},
  {id:"angry",tl:"Galit",en:"Angry"},
  {id:"lonely",tl:"Nag-iisa",en:"Lonely"},
- {id:"forgive",tl:"Nagpapatawad",en:"Forgiving"}
+ {id:"forgive",tl:"Nagpapatawad",en:"Forgiving"},
+ {id:"confused",tl:"Naguguluhan",en:"Confused"}
 ];
 var V={
+confused:[
+ {r:["James 1:5","Santiago 1:5"],en:"If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.",tl:"Datapuwa’t kung ang sinoman sa inyo ay nagkukulang ng karunungan, ay humingi siya sa Dios, na nagbibigay na sagana sa lahat at hindi nanunumbat; at ito’y ibibigay sa kaniya."},
+ {r:["Proverbs 3:6","Kawikaan 3:6"],en:"In all thy ways acknowledge him, and he shall direct thy paths.",tl:"Sa lahat ng iyong lakad ay kilalanin mo siya, at kaniyang ituturo ang iyong mga landas."},
+ {r:["Psalm 119:105","Awit 119:105"],en:"Thy word is a lamp unto my feet, and a light unto my path.",tl:"Ang salita mo’y ilawan sa aking mga paa, at liwanag sa aking landas."},
+ {r:["Isaiah 30:21","Isaias 30:21"],en:"And thine ears shall hear a word behind thee, saying, This is the way, walk ye in it, when ye turn to the right hand, and when ye turn to the left.",tl:"At didinggin ng iyong mga tainga ang isang salita sa likuran mo, na magsasabi, Ito ang daan, lakaran ninyo, pagka kayo’y liliko sa kanan, at pagka kayo’y liliko sa kaliwa."},
+ {r:["1 Corinthians 14:33","1 Corinto 14:33"],en:"For God is not the author of confusion, but of peace.",tl:"Sapagka’t ang Dios ay hindi Dios ng kaguluhan, kundi ng kapayapaan."}
+],
 angry:[
  {r:["Ephesians 4:26","Efeso 4:26"],en:"Be ye angry, and sin not: let not the sun go down upon your wrath.",tl:"Magsipagalit kayo, at huwag kayong magsipagkasala; huwag lumubog ang araw sa inyong galit."},
  {r:["Proverbs 15:1","Kawikaan 15:1"],en:"A soft answer turneth away wrath: but grievous words stir up anger.",tl:"Ang malumanay na sagot ay pumapawi ng poot: nguni’t ang mabigat na salita ay humihila ng galit."},
@@ -199,6 +233,11 @@ var T={
  en:{title:"Verse for Your Heart",sub:"Pick how you feel right now.",next:"Another verse",copy:"Copy",copied:"Copied!",ver:"King James Version",exh:"IN SIMPLE WORDS",prh:"PRAYER",fav:"♡ Save to favorites",faved:"♥ Saved",favh:"MY FAVORITES",none:"No favorites yet. Tap ♡ to save a verse.",rm:"Remove",all:"🔊 Listen to all",novoice:"",nospeech:"Your browser does not support speech."}
 };
 var EX={
+"James 1:5":{en:"When you don’t know what to do, you can simply ask God for wisdom. He gives generously and won’t scold you for not knowing.",tl:"Kapag hindi mo alam ang gagawin, pwede kang humingi ng karunungan sa Diyos. Mapagbigay Siya at hindi ka Niya sisitahin dahil hindi mo alam."},
+"Proverbs 3:6":{en:"Include God in every part of your life, and He will guide your steps. You don’t need to see the whole road to take the next step.",tl:"Isama mo ang Diyos sa bawat bahagi ng buhay mo, at gagabayan Niya ang mga hakbang mo. Hindi mo kailangang makita ang buong daan para gawin ang susunod na hakbang."},
+"Psalm 119:105":{en:"God’s word works like a lamp, lighting just enough of the path for the next step. You don’t need all the answers tonight.",tl:"Ang salita ng Diyos ay parang ilawan na nagbibigay ng sapat na liwanag para sa susunod mong hakbang. Hindi mo kailangan ang lahat ng sagot ngayong gabi."},
+"Isaiah 30:21":{en:"God promises to point you toward the right way when you reach a turning point. Be quiet and listen for His guidance.",tl:"Pangako ng Diyos na ituturo Niya ang tamang daan kapag nasa sangandaan ka. Tumahimik at making sa Kanyang gabay."},
+"1 Corinthians 14:33":{en:"Confusion does not come from God, He brings peace. If your mind is in a storm, you can ask Him to settle it.",tl:"Ang kaguluhan ay hindi galing sa Diyos, kapayapaan ang dala Niya. Kung magulo ang isip mo, pwede mong hilingin sa Kanya na payapain ito."},
 "Ephesians 4:26":{en:"Feeling angry is not a sin, but don’t let it lead you to do wrong. Deal with it before the day ends so it doesn’t grow into bitterness.",tl:"Hindi kasalanan ang magalit, pero huwag mo itong hayaang humantong sa pagkakamali. Harapin ito bago matapos ang araw para hindi ito maging sama ng loob."},
 "Proverbs 15:1":{en:"A gentle reply calms a heated moment, while harsh words make it worse. When you’re hurt, choose softness.",tl:"Ang mahinahong sagot ay nagpapakalma sa mainit na sitwasyon, habang ang masasakit na salita ay nagpapalala. Kapag nasaktan ka, piliin ang malumanay."},
 "James 1:19":{en:"Listen first, speak slowly, and be slow to get angry. A pause gives you time to calm down before you say something you’ll regret.",tl:"Making muna, mag-isip bago magsalita, at huwag agad magalit. Ang sandaling pagtigil ay nagbibigay-daan para kumalma ka bago ka makapagsalita ng pagsisisihan mo."},
@@ -246,6 +285,11 @@ var EX={
 "Psalm 37:4":{en:"When you find your joy in God, your heart’s desires begin to line up with what is truly good for you. He gives what really satisfies.",tl:"Kapag sa Diyos ka nagagalak, ang mga hangarin ng puso mo ay umaayon sa tunay na makabubuti sa iyo. Ibibigay Niya ang tunay na makapagpapasaya."}
 };
 var PR={
+"James 1:5":{tl:"Ama, hindi ko po alam ang gagawin. Bigyan Ninyo po ako ng karunungan at linaw ng isip. Amen.",en:"Father, I don’t know what to do. Give me wisdom and a clear mind. Amen."},
+"Proverbs 3:6":{tl:"Ama, isinasama ko po Kayo sa lahat ng desisyon ko. Gabayan Ninyo po ang bawat hakbang ko. Amen.",en:"Father, I include You in every decision. Guide each step I take. Amen."},
+"Psalm 119:105":{tl:"Ama, ilawan Ninyo po ang landas ko, kahit isang hakbang lang sa bawat pagkakataon. Amen.",en:"Father, light my path, even if it is just one step at a time. Amen."},
+"Isaiah 30:21":{tl:"Ama, tulungan Ninyo po akong making sa tinig Ninyo at makita ang tamang daan. Amen.",en:"Father, help me listen to Your voice and see the right way. Amen."},
+"1 Corinthians 14:33":{tl:"Ama, payapain Ninyo po ang magulo kong isip. Salamat po sa kapayapaang mula sa Inyo. Amen.",en:"Father, calm my troubled mind. Thank You for the peace that comes from You. Amen."},
 "Ephesians 4:26":{tl:"Ama, tulungan Ninyo po akong harapin ang galit ko nang hindi nagkakasala. Bigyan Ninyo ako ng kapayapaan bago matapos ang araw. Amen.",en:"Father, help me deal with my anger without sinning. Give me peace before the day ends. Amen."},
 "Proverbs 15:1":{tl:"Ama, bigyan Ninyo po ako ng malumanay na puso at mga salita, lalo na kapag nasasaktan ako. Amen.",en:"Father, give me a gentle heart and gentle words, especially when I am hurting. Amen."},
 "James 1:19":{tl:"Ama, turuan Ninyo po akong making muna at maging mahinahon. Pigilan Ninyo ang bibig ko sa mga salitang makakasakit. Amen.",en:"Father, teach me to listen first and stay calm. Guard my mouth from hurtful words. Amen."},
@@ -323,11 +367,11 @@ function draw(){
 }
 function ui(){
   var t=T[lang];
-  $("title").textContent=t.title;$("sub").textContent=t.sub;
+  $("title").textContent=t.title;setSub();
   $("next").textContent=t.next;$("copy").textContent=t.copy;
   document.documentElement.lang=lang==="tl"?"tl":"en";
   $("tl").className=lang==="tl"?"on":"";$("en").className=lang==="en"?"on":"";
-  $("all").textContent=T[lang].all;renderImgUI();renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
+  $("all").textContent=T[lang].all;renderImgUI();renderTabs();renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
 }
 $("tl").onclick=function(){lang="tl";ui()};
 $("en").onclick=function(){lang="en";ui()};
@@ -510,6 +554,149 @@ $("sh").onclick=function(){
     else{$("dl").click()}
   });
 };
+var PLAN=[
+{k:"Psalm 34:18",tl:{t:"Aminin ang sakit",i:"Hindi mo kailangang magkunwaring okay ka. Ang unang hakbang ng paghilom ay ang pagsabi ng totoo.",q:"Ano ang pinakamabigat na nararamdaman mo ngayon?"},en:{t:"Admit the pain",i:"You don’t have to pretend you’re okay. The first step of healing is telling the truth.",q:"What is the heaviest thing you are feeling right now?"}},
+{k:"Matthew 5:4",tl:{t:"Hayaang umiyak",i:"Hindi kahinaan ang pag-iyak. Pahintulutan mong damhin ang lungkot nang hindi ka hinahatulan.",q:"Ano ang gusto mong sabihin sa Diyos na hindi mo pa nasasabi?"},en:{t:"Let yourself grieve",i:"Crying is not weakness. Allow yourself to feel the sadness without judging yourself.",q:"What do you want to tell God that you haven’t said yet?"}},
+{k:"Matthew 11:28",tl:{t:"Magpahinga",i:"Pagod ka na. Ang paghilom ay nangangailangan ng pahinga, at hindi mo kailangang magpatuloy nang walang tigil.",q:"Ano ang isang bagay na pwede mong bitawan muna ngayon?"},en:{t:"Rest",i:"You’re tired. Healing needs rest, and you don’t have to keep pushing without a break.",q:"What is one thing you can set down for now?"}},
+{k:"Ephesians 4:26",tl:{t:"Harapin ang galit",i:"Normal na magalit kapag nasaktan. Ang mahalaga ay hindi ka hayaang kontrolin nito.",q:"Saan mo nararamdaman ang galit, at ano ang kailangan mo ngayon?"},en:{t:"Face the anger",i:"It’s normal to be angry when you’re hurt. What matters is not letting it control you.",q:"Where do you feel the anger, and what do you need right now?"}},
+{k:"Colossians 3:13",tl:{t:"Simulan ang pagpapatawad",i:"Ang pagpapatawad ay para sa sarili mong kapayapaan. Hindi nito sinasabing tama ang ginawa sa iyo, at hindi ka nito pinababalik sa sitwasyong nakakasakit. Isa itong proseso na hindi natatapos sa isang araw.",q:"Ano ang gusto mong pakawalan para sa kapayapaan mo?"},en:{t:"Begin to forgive",i:"Forgiveness is for your own peace. It doesn’t say what happened was right, and it doesn’t mean going back to a situation that hurts you. It is a process that doesn’t finish in one day.",q:"What do you want to let go of for your own peace?"}},
+{k:"Isaiah 40:31",tl:{t:"Bumabalik ang lakas",i:"Dahan-dahan, may mga sandaling gumagaan ang pakiramdam. Pansinin at ipagpasalamat ang mga iyon.",q:"Ano ang maliit na bagay na nakapagpagaan ng loob mo ngayong linggo?"},en:{t:"Strength returns",i:"Slowly, there are moments when it feels lighter. Notice them and be thankful for them.",q:"What small thing eased your heart this week?"}},
+{k:"Lamentations 3:22-23",tl:{t:"Bagong simula",i:"Hindi pa tapos ang kwento mo. Bawat umaga ay bagong pagkakataon, at ayos lang kung kailangan mo pa ng oras.",q:"Ano ang isang maliit na hakbang na gagawin mo bukas?"},en:{t:"A new beginning",i:"Your story isn’t over. Every morning is a new chance, and it’s okay if you still need more time.",q:"What is one small step you will take tomorrow?"}}
+];
+var PL={
+tl:{tab1:"Mga Talata",tab2:"7-Day Plan",sub:"Isang hakbang bawat araw, sa sarili mong bilis.",day:"Araw",locked:"Naka-lock",
+ intro:"Isang talata, paliwanag, panalangin, at tanong bawat araw. Magbubukas ang susunod na araw 24 oras pagkatapos mong sagutan ang kasalukuyan.",
+ released:"Napalaya na ang sagot mo. Salamat sa pagiging tapat.",wait:"Magbubukas ang susunod na araw sa loob ng:",
+ waitnote:"Bumalik ka mamaya o bukas. Habang naghihintay, pwede kang magbasa ng mga talata sa tab na Mga Talata.",
+ place:"Isulat ang sagot mo dito…",need:"Isulat muna ang sagot mo bago mo ito mapalaya.",release:"Palayain",
+ privacy:"Nase-save lang sa browser mo ang sagot mo at hindi ito ipinapadala saan man. Kapag binura mo ang browser data, mawawala rin ito.",
+ disc:"Gabay ito para sa inspirasyon at hindi kapalit ng propesyonal na tulong. Kung nahihirapan ka na, makipag-ugnayan sa isang pinagkakatiwalaang tao o sa National Center for Mental Health.",
+ mine:"MGA NAPALAYA KO",reset:"Magsimula ulit",resetq:"Mabubura ang lahat ng sagot mo sa device na ito. Sigurado ka ba?",yes:"Oo, burahin",no:"Huwag",
+ fin:"Natapos mo ang 7-Day Plan",fint:"Hindi ito nangangahulugang tapos na ang paghilom, pero malayo na ang narating mo. Kung kailangan mo pa ng oras, ayos lang. Pwede mong balikan ang mga talata anumang oras.",
+ card:"Gumawa ng verse card",verses:"Pumunta sa mga talata"},
+en:{tab1:"Verses",tab2:"7-Day Plan",sub:"One step each day, at your own pace.",day:"Day",locked:"Locked",
+ intro:"One verse, explanation, prayer, and question each day. The next day opens 24 hours after you answer the current one.",
+ released:"Your answer has been released. Thank you for being honest.",wait:"The next day opens in:",
+ waitnote:"Come back later or tomorrow. While you wait, you can read verses in the Verses tab.",
+ place:"Write your answer here…",need:"Write your answer first before you release it.",release:"Let it go",
+ privacy:"Your answer is saved only in your browser and is not sent anywhere. If you clear your browser data, it will be lost.",
+ disc:"This guide is for inspiration and is not a substitute for professional help. If you are struggling, please reach out to someone you trust or the National Center for Mental Health.",
+ mine:"WHAT I HAVE RELEASED",reset:"Start over",resetq:"This will erase all your answers on this device. Are you sure?",yes:"Yes, erase",no:"Cancel",
+ fin:"You finished the 7-Day Plan",fint:"This doesn’t mean healing is over, but you have come a long way. If you need more time, that is okay. You can return to the verses anytime.",
+ card:"Make a verse card",verses:"Go to verses"}
+};
+var tab="verses",ptimer=null,pst={done:[]},justRel=false,askReset=false;
+try{var _s=JSON.parse(localStorage.getItem("plan7v1")||"null");if(_s&&_s.done&&_s.done.length)pst=_s}catch(e){}
+function savePlan(){try{localStorage.setItem("plan7v1",JSON.stringify(pst))}catch(e){}}
+function fmtT(ms){var s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h<10?"0":"")+h+":"+(m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function planVerse(k){var f=findV(k);return V[f[0]][f[1]]}
+function box3(label,text,cls){var b=el("div","pbox"+(cls?" "+cls:""));b.appendChild(el("b","",label));b.appendChild(el("p","",text));return b}
+function renderPlan(){
+  if(ptimer){clearInterval(ptimer);ptimer=null}
+  var root=$("plan"),L=PL[lang],n=pst.done.length,now=Date.now();
+  root.innerHTML="";
+  var unlock=n===0?0:pst.done[n-1].t+86400000,open=n<7&&now>=unlock;
+  var dots=el("div");dots.id="dots";
+  for(var i=1;i<=7;i++){
+    var d=el("div","dot",i<=n?"\u2713":String(i));
+    if(i<=n)d.className+=" d";else if(i===n+1&&open)d.className+=" c";
+    dots.appendChild(d);
+  }
+  root.appendChild(dots);
+  if(n<7)root.appendChild(el("p","pm",L.intro));
+  if(n>=7){buildFin(root,L)}
+  else if(open){buildOpen(root,L,n+1)}
+  else{buildWait(root,L,n+1,unlock)}
+  if(n>0)buildPast(root,L);
+  var disc=el("p","pm",L.privacy);disc.style.marginTop="18px";root.appendChild(disc);
+  root.appendChild(el("p","pm",L.disc));
+  justRel=false;
+}
+function buildOpen(root,L,day){
+  var D=PLAN[day-1],c=D[lang],v=planVerse(D.k),card=el("div","pcard");
+  card.appendChild(el("h2","",L.day+" "+day+": "+c.t));
+  card.appendChild(el("p","",c.i));
+  var vb=el("div","pbox");
+  vb.appendChild(el("p","pv","\u201C"+v[lang]+"\u201D"));
+  vb.appendChild(el("p","pr2",v.r[lang==="en"?0:1]+" \u00B7 "+T[lang].ver));
+  card.appendChild(vb);
+  card.appendChild(box3(T[lang].exh,EX[D.k][lang]));
+  card.appendChild(box3(T[lang].prh,PR[D.k][lang]));
+  card.appendChild(el("p","pq",c.q));
+  var ta=el("textarea");ta.placeholder=L.place;ta.maxLength=1000;card.appendChild(ta);
+  var btn=el("button","btn",L.release);btn.style.marginTop="12px";
+  var msg=el("p","pm");
+  btn.onclick=function(){
+    var a=ta.value.trim();
+    if(a.length<3){msg.textContent=L.need;return}
+    pst.done.push({d:day,a:a,t:Date.now()});savePlan();justRel=true;
+    card.classList.add("fly");btn.disabled=true;
+    setTimeout(function(){renderPlan();window.scrollTo(0,0)},1250);
+  };
+  ta.oninput=function(){msg.textContent=""};
+  card.appendChild(btn);card.appendChild(msg);
+  root.appendChild(card);
+}
+function buildWait(root,L,day,unlock){
+  var card=el("div","pcard");card.style.textAlign="center";
+  card.appendChild(el("h2","",L.day+" "+day+": "+L.locked));
+  if(justRel)card.appendChild(el("p","",L.released));
+  card.appendChild(el("p","",L.wait));
+  var cd=el("div","cd",fmtT(unlock-Date.now()));cd.id="cd";card.appendChild(cd);
+  card.appendChild(el("p","pm",L.waitnote));
+  root.appendChild(card);
+  ptimer=setInterval(function(){var r=unlock-Date.now();if(r<=0){renderPlan()}else{cd.textContent=fmtT(r)}},1000);
+}
+function buildFin(root,L){
+  var card=el("div","pcard");card.style.textAlign="center";
+  card.appendChild(el("h2","",L.fin));card.appendChild(el("p","",L.fint));
+  var b1=el("button","btn",L.card);b1.style.margin="6px 4px";
+  b1.onclick=function(){var f=findV(PLAN[6].k);mood=f[0];cur=f[1];renderMoods();draw();$("img").click()};
+  var b2=el("button","btn ghost",L.verses);b2.style.margin="6px 4px";
+  b2.onclick=function(){showTab("verses")};
+  card.appendChild(b1);card.appendChild(b2);root.appendChild(card);
+}
+function buildPast(root,L){
+  var wrap=el("div");wrap.id="planmine";
+  wrap.appendChild(el("h3","",L.mine));
+  pst.done.slice().reverse().forEach(function(x){
+    var D=PLAN[x.d-1],c=D[lang],p=el("div","past");
+    p.appendChild(el("small","",L.day+" "+x.d+" \u00B7 "+c.t));
+    p.appendChild(el("p","qq",c.q));
+    p.appendChild(el("p","aa",x.a));
+    wrap.appendChild(p);
+  });
+  var r=el("div");r.style.marginTop="14px";
+  if(!askReset){
+    var rb=el("button","btn ghost",L.reset);rb.onclick=function(){askReset=true;renderPlan()};r.appendChild(rb);
+  }else{
+    r.appendChild(el("p","pm",L.resetq));
+    var y=el("button","btn",L.yes),no=el("button","btn ghost",L.no);no.style.marginLeft="8px";
+    y.onclick=function(){pst={done:[]};savePlan();askReset=false;renderPlan()};
+    no.onclick=function(){askReset=false;renderPlan()};
+    r.appendChild(y);r.appendChild(no);
+  }
+  wrap.appendChild(r);root.appendChild(wrap);
+}
+function setSub(){$("sub").textContent=(tab==="plan"?PL[lang].sub:T[lang].sub)}
+function showTab(t){
+  tab=t;stopSpeech();
+  var pl=t==="plan";
+  $("plan").style.display=pl?"block":"none";
+  $("moods").style.display=pl?"none":"";
+  document.querySelector(".card").style.display=pl?"none":"";
+  $("favs").style.display=pl?"none":"";
+  setSub();
+  $("t1").className=pl?"":"on";$("t2").className=pl?"on":"";
+  if(pl){renderPlan()}else if(ptimer){clearInterval(ptimer);ptimer=null}
+}
+function renderTabs(){
+  $("t1").textContent=PL[lang].tab1;$("t2").textContent=PL[lang].tab2;
+  if(tab==="plan")renderPlan();
+}
+$("t1").onclick=function(){showTab("verses")};
+$("t2").onclick=function(){showTab("plan")};
 ui();pick();
 </script>
 </body>
