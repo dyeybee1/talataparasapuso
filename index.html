@@ -7,17 +7,17 @@
 <meta name="description" content="Libreng Bible verses sa Tagalog at English para sa pusong nasasaktan, balisa, pagod, galit, nag-iisa, at umaasa. May simpleng paliwanag at panalangin ang bawat talata.">
 <meta name="keywords" content="talata para sa puso, bible verses tagalog, bible verses for broken heart, ang dating biblia, talata sa biblia, panalangin, bible verse generator">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://talataparasapuso.vercel.app/">
+<link rel="canonical" href="https://YOUR-DOMAIN.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Talata para sa Puso: Bible Verses Tagalog at English">
 <meta property="og:description" content="Bible verses para sa bawat mood, may paliwanag at panalangin. Tagalog at English.">
-<meta property="og:url" content="https://talataparasapuso.vercel.app/">
+<meta property="og:url" content="https://YOUR-DOMAIN.vercel.app/">
 <meta property="og:locale" content="tl_PH">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Talata para sa Puso">
 <meta name="twitter:description" content="Bible verses para sa bawat mood, may paliwanag at panalangin.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Talata para sa Puso","alternateName":"Verse for Your Heart","url":"https://talataparasapuso.vercel.app/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":["tl","en"],"description":"Bible verses sa Tagalog at English para sa bawat mood, may paliwanag at panalangin.","offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Talata para sa Puso","alternateName":"Verse for Your Heart","url":"https://YOUR-DOMAIN.vercel.app/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":["tl","en"],"description":"Bible verses sa Tagalog at English para sa bawat mood, may paliwanag at panalangin.","offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"}}</script>
 <style>
 :root{--bg:#f7f1e8;--card:#fffdf8;--ink:#3a3128;--mute:#8b7b6a;--acc:#a8763e;--acc2:#ecdcc4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1814;--card:#28221c;--ink:#f1e7d8;--mute:#b5a58f;--acc:#d9a566;--acc2:#3b3126}}
@@ -54,6 +54,18 @@ h1{font-size:26px;margin:0}
 #foot p{margin:0 0 8px}
 .spk{font-size:16px;border:1px solid var(--acc2);background:var(--card);color:var(--ink);border-radius:50%;width:34px;height:34px;cursor:pointer;margin-left:6px;vertical-align:middle;padding:0}
 .spk.on,.btn.on{background:var(--acc);color:#fff}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));overflow:auto}
+.dlg.open{display:flex}
+.dbox{background:var(--card);border-radius:18px;padding:14px;max-width:400px;width:100%;text-align:center;margin:auto}
+#cv{display:none}
+#pv{width:100%;height:auto;border-radius:10px;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.opts{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px;font-size:15px}
+.opts label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--acc)}
+#hint{color:var(--mute);font-size:13px;line-height:1.45;margin:10px 2px 0}
+#sw{display:flex;gap:12px;justify-content:center;margin:12px 0 2px}
+#sw button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+#sw button.on{border-color:var(--ink)}
 #about{margin-top:28px;color:var(--mute);font-size:14px;line-height:1.6}
 #about h2{font-size:15px;color:var(--acc);margin:0 0 6px}
 #favs h2{font-size:15px;letter-spacing:.5px;color:var(--acc);margin:0 0 10px}
@@ -84,10 +96,19 @@ h1{font-size:26px;margin:0}
     <button class="btn ghost" id="copy"></button>
     <button class="btn ghost" id="fav"></button>
     <button class="btn ghost" id="all"></button>
+    <button class="btn ghost" id="img"></button>
   </div>
   <p id="msg"></p>
 </div>
 <div id="favs"></div>
+<div id="dlg" class="dlg"><div class="dbox">
+  <img id="pv" alt="Verse card">
+  <canvas id="cv" width="1080" height="1350"></canvas>
+  <div class="opts"><label><input type="checkbox" id="oe"><span id="oel"></span></label><label><input type="checkbox" id="op"><span id="opl"></span></label></div>
+  <div id="sw"></div>
+  <div class="row"><button class="btn" id="dl"></button><button class="btn ghost" id="sh"></button><button class="btn ghost" id="cl"></button></div>
+  <p id="hint"></p>
+</div></div>
 <section id="about">
   <h2>Tungkol sa Talata para sa Puso</h2>
   <p>Libreng koleksyon ng mga talata sa Bibliya sa Tagalog at English para sa iba&rsquo;t ibang nararamdaman: wasak ang puso, balisa, pagod, umaasa, kailangan ng lakas, masaya, galit, nag-iisa, at nagpapatawad. May simpleng paliwanag at maikling panalangin ang bawat talata.</p>
@@ -306,7 +327,7 @@ function ui(){
   $("next").textContent=t.next;$("copy").textContent=t.copy;
   document.documentElement.lang=lang==="tl"?"tl":"en";
   $("tl").className=lang==="tl"?"on":"";$("en").className=lang==="en"?"on":"";
-  $("all").textContent=T[lang].all;renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
+  $("all").textContent=T[lang].all;renderImgUI();renderMoods();renderFavs();renderFoot();if(cur>=0)draw();
 }
 $("tl").onclick=function(){lang="tl";ui()};
 $("en").onclick=function(){lang="en";ui()};
@@ -347,9 +368,12 @@ function renderFoot(){
   var f=$("foot");f.innerHTML="";
   FT[lang].forEach(function(s){var p=document.createElement("p");p.textContent=s;f.appendChild(p)});
 }
-var synth=window.speechSynthesis||null,speaking=null;
+var synth=window.speechSynthesis||null,speaking=null,player=null;
+var AUDIO={tl:false,en:false};
+function slug(x){return x.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function clip(k){return "audio/"+lang+"/"+slug(V[mood][cur].r[0])+"-"+({verse:"v",ext:"e",prt:"p"})[k]+".mp3"}
 function clearSpk(){Array.prototype.forEach.call(document.querySelectorAll(".spk,#all"),function(b){b.classList.remove("on")})}
-function stopSpeech(){if(synth)synth.cancel();clearSpk();speaking=null}
+function stopSpeech(){if(player){var q=player;player=null;q.onended=q.onerror=null;q.pause()}if(synth)synth.cancel();clearSpk();speaking=null}
 function voiceFor(l){
   var vs=synth.getVoices(),pref=l==="tl"?["fil","tl"]:["en"];
   for(var i=0;i<pref.length;i++)for(var j=0;j<vs.length;j++)if(vs[j].lang.toLowerCase().replace("_","-").indexOf(pref[i])===0)return vs[j];
@@ -369,10 +393,123 @@ function speak(parts,btn){
     synth.speak(u);
   });
 }
+function go(keys,parts,btn){
+  if(!AUDIO[lang]){speak(parts,btn);return}
+  var was=speaking===btn;stopSpeech();if(was)return;
+  speaking=btn;btn.classList.add("on");
+  var i=0;
+  function next(){
+    if(i>=keys.length){stopSpeech();return}
+    var a=new Audio(clip(keys[i]));player=a;
+    function fail(){if(player!==a)return;stopSpeech();speak(parts,btn)}
+    a.onended=function(){if(player!==a)return;i++;next()};
+    a.onerror=fail;
+    var pr=a.play();if(pr&&pr.catch)pr.catch(fail);
+  }
+  next();
+}
 Array.prototype.forEach.call(document.querySelectorAll(".spk"),function(b){
-  b.onclick=function(){var k=b.dataset.s;speak(k==="verse"?[$("txt").textContent,$("ref").textContent]:[$(k).textContent],b)};
+  b.onclick=function(){var k=b.dataset.s;go([k],k==="verse"?[$("txt").textContent,$("ref").textContent]:[$(k).textContent],b)};
 });
-$("all").onclick=function(){speak([$("txt").textContent,$("ref").textContent,$("exh").textContent,$("ext").textContent,$("prh").textContent,$("prt").textContent],$("all"))};
+$("all").onclick=function(){go(["verse","ext","prt"],[$("txt").textContent,$("ref").textContent,$("exh").textContent,$("ext").textContent,$("prh").textContent,$("prt").textContent],$("all"))};
+var THEMES=[
+  {a:"#f7efe2",b:"#ecd9bb",t:"#3a2d20",c:"#a8763e"},
+  {a:"#f8dde3",b:"#e8a3b5",t:"#4a1f2d",c:"#8e2f4e"},
+  {a:"#1d2540",b:"#3a2f5c",t:"#f5ecd9",c:"#e0b872"},
+  {a:"#e3eedf",b:"#a9c7a4",t:"#1f3320",c:"#3f6b3c"}
+],th=0;
+var IT={
+  tl:{img:"\uD83D\uDDBC\uFE0F Gawing larawan",dl:"I-download",sh:"I-share",cl:"Isara",app:"Talata para sa Puso",exl:"PALIWANAG",prl:"PANALANGIN",oe:"Isama ang paliwanag",op:"Isama ang panalangin",
+    hint:"Sa phone: pindutin ang I-download o I-share. Kung hindi nag-save, pindutin nang matagal ang larawan at piliin ang \u201CSave image\u201D o \u201CI-save ang larawan\u201D.",
+    inapp:" Kung nasa loob ka ng Facebook o Messenger, buksan muna ang link sa Chrome o Safari (menu \u22EF, Open in browser)."},
+  en:{img:"\uD83D\uDDBC\uFE0F Make image card",dl:"Download",sh:"Share",cl:"Close",app:"Verse for Your Heart",exl:"IN SIMPLE WORDS",prl:"PRAYER",oe:"Include explanation",op:"Include prayer",
+    hint:"On your phone: tap Download or Share. If it does not save, press and hold the image and choose \u201CSave image\u201D.",
+    inapp:" If you are inside Facebook or Messenger, open this link in Chrome or Safari first (menu \u22EF, Open in browser)."}
+};
+var INAPP=/FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent||"");
+function renderImgUI(){var t=IT[lang];$("img").textContent=t.img;$("dl").textContent=t.dl;$("sh").textContent=t.sh;$("cl").textContent=t.cl;$("oel").textContent=t.oe;$("opl").textContent=t.op;$("hint").textContent=t.hint+(INAPP?t.inapp:"")}
+function wrapText(x,text,maxW){
+  var words=text.split(" "),lines=[],line="";
+  words.forEach(function(w){var test=line?line+" "+w:w;if(x.measureText(test).width>maxW&&line){lines.push(line);line=w}else{line=test}});
+  if(line)lines.push(line);
+  return lines;
+}
+function drawCard(){
+  var c=$("cv"),x=c.getContext("2d"),P=THEMES[th],v=V[mood][cur],W=1080,k=lang,maxW=W-240;
+  var ex=$("oe").checked,pr=$("op").checked,extra=ex||pr;
+  c.width=W;c.height=1350;
+  var text="\u201C"+v[k]+"\u201D",size,vl,vlh;
+  for(size=extra?56:64;size>=26;size-=2){
+    x.font="italic "+size+"px Georgia,'Times New Roman',serif";
+    vl=wrapText(x,text,maxW);vlh=size*1.45;
+    if(vl.length*vlh<=660)break;
+  }
+  var blocks=[],BL=52;
+  x.font="34px Georgia,'Times New Roman',serif";
+  if(ex)blocks.push({label:IT[k].exl,lines:wrapText(x,EX[v.r[0]][k],maxW)});
+  if(pr)blocks.push({label:IT[k].prl,lines:wrapText(x,PR[v.r[0]][k],maxW)});
+  var h=vl.length*vlh+132;
+  blocks.forEach(function(b){h+=152+b.lines.length*BL});
+  var H=Math.max(1350,290+h+260);
+  var y0=H===1350?Math.max(290,290+((H-200-290)-h)/2):290;
+  c.height=H;
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,P.a);g.addColorStop(1,P.b);
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle=P.c;x.lineWidth=4;x.globalAlpha=.55;x.strokeRect(50,50,W-100,H-100);x.globalAlpha=1;
+  x.fillStyle=P.c;x.lineWidth=3;
+  x.beginPath();x.arc(W/2,200,7,0,Math.PI*2);x.fill();
+  x.beginPath();x.moveTo(W/2-120,200);x.lineTo(W/2-24,200);x.moveTo(W/2+24,200);x.lineTo(W/2+120,200);x.stroke();
+  x.textAlign="center";x.textBaseline="alphabetic";
+  var yb=y0+size*0.95;
+  x.fillStyle=P.t;x.font="italic "+size+"px Georgia,'Times New Roman',serif";
+  vl.forEach(function(l,i){x.fillText(l,W/2,yb);if(i<vl.length-1)yb+=vlh});
+  yb+=80;x.fillStyle=P.c;x.font="bold 46px Georgia,serif";x.fillText(v.r[k==="en"?0:1],W/2,yb);
+  yb+=50;x.fillStyle=P.t;x.globalAlpha=.7;x.font="28px Georgia,serif";x.fillText(T[k].ver,W/2,yb);x.globalAlpha=1;
+  blocks.forEach(function(b){
+    yb+=96;
+    x.strokeStyle=P.c;x.globalAlpha=.5;x.beginPath();x.moveTo(W/2-50,yb-52);x.lineTo(W/2+50,yb-52);x.stroke();x.globalAlpha=1;
+    x.fillStyle=P.c;x.font="bold 28px Georgia,serif";x.fillText(b.label,W/2,yb);
+    yb+=56;x.fillStyle=P.t;x.font="34px Georgia,'Times New Roman',serif";
+    b.lines.forEach(function(l,i){x.fillText(l,W/2,yb);if(i<b.lines.length-1)yb+=BL});
+  });
+  x.fillStyle=P.t;x.globalAlpha=.7;x.font="30px Georgia,serif";x.fillText(IT[k].app,W/2,H-130);x.globalAlpha=1;
+  try{$("pv").src=c.toDataURL("image/png")}catch(e){}
+}
+function buildSw(){
+  var sw=$("sw");sw.innerHTML="";
+  THEMES.forEach(function(P,i){
+    var b=document.createElement("button");
+    b.style.background="linear-gradient(135deg,"+P.a+","+P.b+")";
+    b.setAttribute("aria-label","Theme "+(i+1));
+    b.className=i===th?"on":"";
+    b.onclick=function(){th=i;buildSw();drawCard()};
+    sw.appendChild(b);
+  });
+}
+function closeDlg(){$("dlg").classList.remove("open")}
+$("img").onclick=function(){stopSpeech();buildSw();drawCard();$("dlg").classList.add("open")};
+$("cl").onclick=closeDlg;
+$("oe").onchange=$("op").onchange=drawCard;
+$("dlg").onclick=function(e){if(e.target===$("dlg"))closeDlg()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDlg()});
+function cardBlob(cb){$("cv").toBlob(cb,"image/png")}
+$("dl").onclick=function(){
+  cardBlob(function(b){
+    var a=document.createElement("a"),name="talata-"+slug(V[mood][cur].r[0])+".png";
+    if(!b||typeof a.download==="undefined"){window.open($("cv").toDataURL("image/png"),"_blank");return}
+    var u=URL.createObjectURL(b);
+    a.href=u;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  });
+};
+$("sh").onclick=function(){
+  cardBlob(function(b){
+    var f=new File([b],"talata.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:IT[lang].app}).catch(function(){})}
+    else{$("dl").click()}
+  });
+};
 ui();pick();
 </script>
 </body>
