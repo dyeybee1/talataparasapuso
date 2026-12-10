@@ -5,7 +5,7 @@ with a plain-language explanation and a short prayer for each verse. Users can
 save favorites.
 
 ## Features
-- 10 moods, 50 verses
+- 13 moods, 70 verse entries
 - Tagalog / English toggle
 - Explanation and prayer for every verse
 - Favorites list (saved in the visitor's own browser via localStorage)
